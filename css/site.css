@@ -1,4 +1,5 @@
 :root{--navy:#112345;--navy2:#1b3263;--laranja:#ee3e0f;--ambar:#fc9509;--fundo:#f5f6f9;--tinta:#141a26;--cinza:#5b6474;--borda:#dfe3ea;--verde:#1fa855}
+img{height:auto}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
@@ -20,9 +21,9 @@ nav.menu a:hover{opacity:1}
 .btn-grupo:hover{filter:brightness(1.15)}
 .btn-ig{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .btn-pq{min-height:40px;padding:0 16px;font-size:14px}
-.hero{background:linear-gradient(180deg,#fff 0%,#fff 62%,var(--fundo) 100%)}
+.hero{background:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;padding-block:40px 48px}
-.hero img.logo{width:100%;max-width:440px;display:block;margin:0 auto}
+.hero img.logo{width:100%;height:auto;max-width:440px;display:block;margin:0 auto}
 .hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;color:var(--navy)}
 .hero h1 em{font-style:normal;color:var(--laranja)}
 .hero p.lead{font-size:18px;color:var(--cinza);margin:0 0 22px;max-width:34em}

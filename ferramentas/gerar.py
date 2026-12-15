@@ -50,7 +50,7 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=2">
+<link rel="stylesheet" href="../../css/site.css?v=6">
 </head>
 <body>
 <header class="topo">
