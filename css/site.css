@@ -197,3 +197,4 @@ section[id]{scroll-margin-top:72px}
   .barra-carro .btn{width:100%}
   body:has(.barra-carro){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
+.faq details p a{color:var(--verde);font-weight:700}
