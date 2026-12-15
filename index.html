@@ -56,8 +56,8 @@ section.band p.sub{margin:0 0 24px;color:var(--cinza)}
 .passos b{display:block;color:var(--navy);margin-bottom:4px}
 .passos span{color:var(--cinza);font-size:15px}
 .quem{background:var(--navy);color:#fff}
-.quem .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center}
-.quem img{width:200px;height:200px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid var(--ambar)}
+.quem .wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;align-items:center}
+.quem img{width:280px;aspect-ratio:3/4;height:auto;border-radius:16px;object-fit:cover;object-position:center 40%;background:#fff;border:4px solid var(--ambar)}
 .quem h2{color:#fff!important}
 .quem p{color:#d9def0;margin:0 0 12px;font-size:17px}
 .quem .assin{color:var(--ambar);font-weight:800}
@@ -87,6 +87,7 @@ footer a{color:#fff}
   .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .estoque-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
   .quem .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .quem img{width:min(280px,80vw)}
   nav.menu{display:none}
 }
 @media (max-width:520px){
@@ -157,7 +158,7 @@ footer a{color:#fff}
 
 <section class="band quem" id="quem-sou">
   <div class="wrap">
-    <img src="img/logo.jpg" alt="Fernando, da Boa Vida Repasses">
+    <img src="img/fernando.jpg" alt="Fernando, da Boa Vida Repasses, ao lado de um carro" width="768" height="1024" loading="lazy">
     <div>
       <h2>Quem está por trás</h2>
       <p>Estou há mais de 10 anos no ramo de veículos. No repasse, trabalho com uma regra simples: só vendo carro com vistoria cautelar, sem pendência de documentação e com o km original.</p>
