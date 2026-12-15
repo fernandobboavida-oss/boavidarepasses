@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Gera as páginas dos carros do Boa Vida Repasses e a lista do estoque na página inicial.
+
+Uso: python3 ferramentas/gerar.py
+Lê ferramentas/carros.json. Cada carro precisa da pasta estoque/<slug>/ com site1.jpg..siteN.jpg,
+laudo-cautelar.pdf (com placa, chassi, motor e o nome do solicitante borrados) e laudo-capa.jpg.
+status: "disponivel" (aparece no estoque) ou "vendido" (some do estoque; a página avisa que foi vendido).
+"""
+import json, os, re, html, urllib.parse
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONE = "5521981360164"
+E = html.escape
+
+
+def km(n):
+    return f"{n:,}".replace(",", ".")
+
+
+WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'
+
+
+def pagina(slug, c):
+    nome, ver = c["nome"], c["versao"]
+    vendido = c.get("status") == "vendido"
+    msg = f"Olá, Fernando! Vim pelo site da Boa Vida Repasses e quero negociar o {nome} {ver} ({km(c['km'])} km)."
+    wa = f"https://wa.me/{FONE}?text=" + urllib.parse.quote(msg)
+    fotos = "".join(f'<img src="site{i}.jpg" alt="{E(nome)}, foto {i}" loading="{"eager" if i == 1 else "lazy"}">' for i in range(1, c["fotos"] + 1))
+    minis = "".join(f'<button type="button" data-i="{i-1}" aria-label="Foto {i}"><img src="site{i}.jpg" alt="" loading="lazy"></button>' for i in range(1, c["fotos"] + 1))
+    lau = c["laudo"]
+    selos = f'<span class="selo ok">Laudo cautelar: {E(lau["resultado"].lower())}</span>' + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
+    dados = [("Ano", c["ano"]), ("Km", km(c["km"])), ("Câmbio", c["cambio"]), ("Combustível", c["combustivel"])]
+    if c.get("cor"): dados.append(("Cor", c["cor"]))
+    if c.get("portas"): dados.append(("Portas", str(c["portas"])))
+    dados_html = "".join(f"<li><small>{E(a)}</small><b>{E(b)}</b></li>" for a, b in dados)
+    opc = "".join(f'<div><h3>{E(g)}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in itens)}</ul></div>' for g, itens in c.get("opcionais", []))
+    aviso = '<div class="vendido-aviso">Este carro já foi vendido. Veja os outros carros disponíveis.</div>' if vendido else ""
+    botao = (f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{WA_SVG}Negociar no WhatsApp</a>'
+             if not vendido else '<a class="btn btn-wa" href="../../#estoque">Ver carros disponíveis</a>')
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>{E(nome)} {E(ver)} · Boa Vida Repasses</title>
+<meta name="description" content="{E(nome)} {E(ver)}, {km(c['km'])} km, {E(c['cambio'].lower())}. Fotos e laudo cautelar. Venda para revendedores.">
+<meta property="og:title" content="{E(nome)} {E(ver)} · Boa Vida Repasses">
+<meta property="og:description" content="{km(c['km'])} km · {E(c['cambio'])} · laudo cautelar. Venda para lojistas e revendedores.">
+<meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
+<link rel="icon" href="../../img/icone.png">
+<meta name="theme-color" content="#112345">
+<link rel="stylesheet" href="../../css/site.css?v=1">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../../"><img src="../../img/icone.png" alt=""><span>BOA VIDA <b>REPASSES</b></span></a>
+    <nav class="menu" aria-label="Seções"><a href="../../#como-funciona">Como funciona</a><a href="../../#estoque">Estoque</a><a href="../../#quem-sou">Quem sou</a></nav>
+    <a class="btn btn-wa btn-pq" href="{wa}" target="_blank" rel="noopener">{WA_SVG}WhatsApp</a>
+  </div>
+</header>
+<main class="wrap">
+  <a class="voltar" href="../../#estoque">← Todos os carros</a>
+  <section class="carro-topo">
+    <div class="galeria">
+      <div class="foto-wrap">
+        <div class="trilho" id="trilho">{fotos}</div>
+        <button class="gal-btn ant" type="button" aria-label="Foto anterior">‹</button>
+        <button class="gal-btn prox" type="button" aria-label="Próxima foto">›</button>
+        <span class="contador" id="contador">1/{c["fotos"]}</span>
+      </div>
+      <div class="miniaturas" id="minis">{minis}</div>
+    </div>
+    <div class="ficha">
+      {aviso}
+      <h1>{E(nome)}</h1>
+      <p class="versao">{E(ver)}</p>
+      <ul class="dados">{dados_html}</ul>
+      <div class="selos">{selos}</div>
+      <div class="valor"><p><b>Valor:</b> passado no grupo de repasse e no WhatsApp. Pagamento por PIX ou TED, sem troca.</p></div>
+      <div class="acoes">{botao}</div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <h2>Laudo cautelar</h2>
+    <div class="laudo-box">
+      <a href="laudo-cautelar.pdf" target="_blank" rel="noopener"><img src="laudo-capa.jpg" alt="Primeira página do laudo cautelar" loading="lazy"></a>
+      <div>
+        <h3>{E(lau["resultado"])}</h3>
+        <p>Vistoria cautelar feita pela {E(lau["empresa"])} em {E(lau["data"])}. Todos os itens analisados, com fotos, estão no laudo. Placa, chassi e dados de identificação aparecem borrados.</p>
+        <a class="btn btn-laudo" href="laudo-cautelar.pdf" target="_blank" rel="noopener">Abrir o laudo completo</a>
+      </div>
+    </div>
+  </section>
+
+  {f'<section class="band" style="padding-top:0"><h2>Opcionais</h2><div class="opc">{opc}</div></section>' if opc else ""}
+
+  <section class="band" style="padding-top:0">
+    <h2>Condições do repasse</h2>
+    <div class="cond">
+      <div><b>Pagamento</b><span>À vista, por PIX ou TED.</span></div>
+      <div><b>Documento</b><span>Sem pendência e liberado na hora.</span></div>
+      <div><b>Troca</b><span>Não aceito troca.</span></div>
+      <div><b>Retirada</b><span>Nova Iguaçu/RJ.</span></div>
+    </div>
+  </section>
+
+  <section class="band final">
+    <h2>Interessou?</h2>
+    <p class="sub">Me chama no WhatsApp com o nome do carro. A negociação é direta comigo.</p>
+    <div class="acoes">{botao}</div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span><b style="color:#fff">Boa Vida Repasses</b> · venda de veículos para revendedores · Nova Iguaçu/RJ</span>
+    <span><a href="https://www.instagram.com/boavidarepasses/" target="_blank" rel="noopener">@boavidarepasses</a> · <a href="{wa}" target="_blank" rel="noopener">(21) 98136-0164</a></span>
+  </div>
+</footer>
+<a class="flutuante" href="{wa}" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">{WA_SVG}</a>
+<script>
+{{
+  const t = document.getElementById("trilho"), n = t.children.length, cont = document.getElementById("contador");
+  const minis = [...document.querySelectorAll("#minis button")];
+  const atual = () => Math.round(t.scrollLeft / t.clientWidth);
+  const ir = (i) => t.scrollTo({{left: ((i + n) % n) * t.clientWidth, behavior: "smooth"}});
+  document.querySelector(".gal-btn.ant").onclick = () => ir(atual() - 1);
+  document.querySelector(".gal-btn.prox").onclick = () => ir(atual() + 1);
+  minis.forEach((b) => b.onclick = () => ir(+b.dataset.i));
+  const marca = () => {{ const i = atual(); cont.textContent = (i + 1) + "/" + n; minis.forEach((b, k) => b.setAttribute("aria-current", k === i)); }};
+  t.addEventListener("scroll", () => requestAnimationFrame(marca)); marca();
+  document.addEventListener("keydown", (e) => {{ if (e.key === "ArrowLeft") ir(atual() - 1); if (e.key === "ArrowRight") ir(atual() + 1); }});
+}}
+</script>
+</body>
+</html>
+'''
+
+
+def main():
+    dados = json.load(open(os.path.join(RAIZ, "ferramentas", "carros.json"), encoding="utf-8"))
+    lista = []
+    for slug, c in dados.items():
+        pasta = os.path.join(RAIZ, "estoque", slug)
+        open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(pagina(slug, c))
+        if c.get("status", "disponivel") == "disponivel":
+            lista.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
+                          "km": km(c["km"]), "cambio": c["cambio"], "foto": "site1.jpg"})
+        print("ok", slug)
+    p = os.path.join(RAIZ, "index.html")
+    s = open(p, encoding="utf-8").read()
+    s, k = re.subn(r"const CARROS = \[.*?\];", "const CARROS = " + json.dumps(lista, ensure_ascii=False) + ";", s, flags=re.S)
+    assert k == 1
+    open(p, "w", encoding="utf-8").write(s)
+    print("estoque:", len(lista), "carro(s)")
+
+
+if __name__ == "__main__":
+    main()

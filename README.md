@@ -1,0 +1,13 @@
+# Boa Vida Repasses — site
+
+Site em boavidarepasses.com.br (GitHub Pages). Marca separada da House Car: nada de "House Car" no site, nos laudos ou nos textos.
+
+## Como adicionar um carro
+1. Criar `estoque/<slug>/` com `site1.jpg..siteN.jpg`, `laudo-cautelar.pdf` (placa, chassi, motor, QR e o **solicitante** borrados) e `laudo-capa.jpg` (1ª página, 480 px).
+2. Incluir o carro em `ferramentas/carros.json` (nome, versao, ano, km, cambio, combustivel, cor, portas, fotos, selos, laudo {empresa, data, resultado}, opcionais, status).
+3. Rodar `python3 ferramentas/gerar.py` e publicar.
+
+Página do carro: sem preço (o valor vai no grupo/WhatsApp), `noindex`, botão "Negociar no WhatsApp" com o carro na mensagem.
+
+## Carro vendido
+Trocar `status` para `"vendido"` e gerar de novo: o carro sai do estoque e a página avisa que foi vendido. Conferência diária pelo site da loja (houseiguacucar.com.br/Veiculos): carro do repasse que sumiu de lá é marcado como vendido.

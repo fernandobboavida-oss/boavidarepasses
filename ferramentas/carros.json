@@ -1,0 +1,86 @@
+{
+ "ka-2019": {
+  "nome": "Ford Ka 2019",
+  "versao": "Titanium 1.5 12V",
+  "ano": "2019/2019",
+  "km": 212945,
+  "cambio": "Automático",
+  "combustivel": "Flex e GNV",
+  "cor": "Cinza",
+  "portas": 4,
+  "fotos": 9,
+  "selos": [
+   "GNV no documento",
+   "Manual e chave reserva",
+   "Sem passagem por leilão"
+  ],
+  "laudo": {
+   "empresa": "3ª Visão",
+   "data": "05/11/2026",
+   "resultado": "Aprovado com apontamento"
+  },
+  "opcionais": [
+   [
+    "Conforto",
+    [
+     "Ar-condicionado",
+     "Ar quente",
+     "Bancos de couro",
+     "Direção elétrica",
+     "Banco do motorista com ajuste de altura",
+     "Volante com regulagem de altura",
+     "Banco traseiro bipartido",
+     "Encosto de cabeça traseiro",
+     "Porta-copos"
+    ]
+   ],
+   [
+    "Vidros e travas",
+    [
+     "Vidros elétricos",
+     "Vidros elétricos traseiros",
+     "Retrovisores elétricos",
+     "Travas elétricas",
+     "Chave presencial",
+     "Porta-malas elétrico",
+     "Desembaçador traseiro",
+     "Limpador traseiro"
+    ]
+   ],
+   [
+    "Segurança",
+    [
+     "Airbag motorista",
+     "Airbag passageiro",
+     "Freios ABS",
+     "ISOFIX",
+     "Alarme",
+     "Sensor de estacionamento",
+     "Câmera de ré",
+     "Assistente de partida em rampa"
+    ]
+   ],
+   [
+    "Tecnologia",
+    [
+     "Multimídia",
+     "Entrada USB",
+     "Controle de som no volante",
+     "Computador de bordo",
+     "Piloto automático",
+     "Start-stop"
+    ]
+   ],
+   [
+    "Externo",
+    [
+     "Rodas de liga leve",
+     "Farol de neblina",
+     "Farol de milha",
+     "Para-choques na cor do veículo"
+    ]
+   ]
+  ],
+  "status": "disponivel"
+ }
+}
