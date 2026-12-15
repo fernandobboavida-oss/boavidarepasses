@@ -101,7 +101,7 @@ def pagina(slug, c):
     <h2>Condições do repasse</h2>
     <div class="cond">
       <div><b>Pagamento</b><span>À vista, por PIX ou TED.</span></div>
-      <div><b>Documento</b><span>Sem pendência e liberado na hora.</span></div>
+      <div><b>Documento</b><span>Sem pendência e liberação do ATPV-e rápida.</span></div>
       <div><b>Troca</b><span>Não aceito troca.</span></div>
       <div><b>Retirada</b><span>Nova Iguaçu/RJ.</span></div>
     </div>
