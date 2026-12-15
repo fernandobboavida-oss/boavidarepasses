@@ -6,7 +6,7 @@ Lê ferramentas/carros.json. Cada carro precisa da pasta estoque/<slug>/ com sit
 laudo-cautelar.pdf (com placa, chassi, motor e o nome do solicitante borrados) e laudo-capa.jpg.
 status: "disponivel" (aparece no estoque) ou "vendido" (some do estoque; a página avisa que foi vendido).
 """
-import json, os, re, html, urllib.parse
+import html, json, os, re, urllib.parse
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONE = "5521981360164"
@@ -50,9 +50,9 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=8">
+<link rel="stylesheet" href="../../css/site.css?v=12">
 </head>
-<body>
+<body data-pagina="carro" data-carro="{html.escape(c['nome'])}">
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="../../"><img src="../../img/icone.png" alt=""><span>BOA VIDA <b>REPASSES</b></span></a>
@@ -119,7 +119,8 @@ def pagina(slug, c):
     <span><a href="https://www.instagram.com/boavidarepasses/" target="_blank" rel="noopener">@boavidarepasses</a> · <a href="{wa}" target="_blank" rel="noopener">(21) 98136-0164</a></span>
   </div>
 </footer>
-<a class="flutuante" href="{wa}" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">{WA_SVG}</a>
+<a class="flutuante so-pc-flut" href="{wa}" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">{WA_SVG}</a>
+{"" if vendido else f'<div class="barra-carro"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{WA_SVG}Consultar valor no WhatsApp</a></div>'}
 <script>
 {{
   const t = document.getElementById("trilho"), n = t.children.length, cont = document.getElementById("contador");
@@ -134,6 +135,7 @@ def pagina(slug, c):
   document.addEventListener("keydown", (e) => {{ if (e.key === "ArrowLeft") ir(atual() - 1); if (e.key === "ArrowRight") ir(atual() + 1); }});
 }}
 </script>
+<script src="../../js/rastreio.js?v=2" defer></script>
 </body>
 </html>
 '''
