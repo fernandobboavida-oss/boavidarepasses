@@ -16,6 +16,8 @@ nav.menu a:hover{opacity:1}
 .btn svg{width:20px;height:20px;fill:currentColor;flex:none}
 .btn-wa{background:var(--verde);color:#fff}
 .btn-wa:hover{filter:brightness(1.06)}
+.btn-grupo{background:var(--navy);color:#fff}
+.btn-grupo:hover{filter:brightness(1.15)}
 .btn-ig{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .btn-pq{min-height:40px;padding:0 16px;font-size:14px}
 .hero{background:linear-gradient(180deg,#fff 0%,#fff 62%,var(--fundo) 100%)}

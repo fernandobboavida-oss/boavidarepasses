@@ -50,7 +50,7 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=1">
+<link rel="stylesheet" href="../../css/site.css?v=2">
 </head>
 <body>
 <header class="topo">
@@ -79,7 +79,7 @@ def pagina(slug, c):
       <ul class="dados">{dados_html}</ul>
       <div class="selos">{selos}</div>
       <div class="valor"><p><b>Valor:</b> passado no grupo de repasse e no WhatsApp. Pagamento por PIX ou TED, sem troca.</p></div>
-      <div class="acoes">{botao}</div>
+      <div class="acoes">{botao}<a class="btn btn-grupo" href="https://chat.whatsapp.com/CIY8oOXOER24iEDY2fz8aT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg>Entrar no grupo de repasse</a></div>
     </div>
   </section>
 
@@ -110,7 +110,7 @@ def pagina(slug, c):
   <section class="band final">
     <h2>Interessou?</h2>
     <p class="sub">Me chama no WhatsApp com o nome do carro. A negociação é direta comigo.</p>
-    <div class="acoes">{botao}</div>
+    <div class="acoes">{botao}<a class="btn btn-grupo" href="https://chat.whatsapp.com/CIY8oOXOER24iEDY2fz8aT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg>Entrar no grupo de repasse</a></div>
   </section>
 </main>
 <footer>
