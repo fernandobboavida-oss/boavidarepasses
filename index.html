@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boa Vida Repasses · venda de veículos para revendedores</title>
+<meta name="description" content="Carros para lojistas, revendedores e investidores: todos com vistoria cautelar, sem pendência de documentação e sem adulteração de km. Nova Iguaçu/RJ.">
+<meta property="og:title" content="Boa Vida Repasses">
+<meta property="og:description" content="Venda de veículos para revendedores. Vistoria cautelar em todos os carros e documento liberado na hora.">
+<meta property="og:image" content="https://boavidarepasses.com.br/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icone.png">
+<meta name="theme-color" content="#112345">
+<style>
+:root{--navy:#112345;--navy2:#1b3263;--laranja:#ee3e0f;--ambar:#fc9509;--fundo:#f5f6f9;--tinta:#141a26;--cinza:#5b6474;--borda:#dfe3ea;--verde:#1fa855}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+header.topo{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+header.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.01em}
+.marca img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover}
+.marca span b{color:var(--ambar)}
+nav.menu{display:flex;gap:18px;font-size:15px}
+nav.menu a{text-decoration:none;opacity:.85}
+nav.menu a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.btn-wa{background:var(--verde);color:#fff}
+.btn-wa:hover{filter:brightness(1.06)}
+.btn-ig{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn-pq{min-height:40px;padding:0 16px;font-size:14px}
+.hero{background:linear-gradient(180deg,#fff 0%,#fff 62%,var(--fundo) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;padding-block:40px 48px}
+.hero img.logo{width:100%;max-width:440px;display:block;margin:0 auto}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--laranja)}
+.hero p.lead{font-size:18px;color:var(--cinza);margin:0 0 22px;max-width:34em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.publico{margin-top:18px;font-size:14px;color:var(--cinza)}
+.publico b{color:var(--navy)}
+section.band{padding-block:48px}
+section.band h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;color:var(--navy)}
+section.band p.sub{margin:0 0 24px;color:var(--cinza)}
+.garantias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:20px}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--ambar);margin-bottom:12px}
+.card .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.card p{margin:0;color:var(--cinza);font-size:15px}
+.passos{counter-reset:p;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.passos li{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:18px 18px 18px 18px;position:relative}
+.passos li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--laranja);color:#fff;font-weight:800;margin-bottom:10px}
+.passos b{display:block;color:var(--navy);margin-bottom:4px}
+.passos span{color:var(--cinza);font-size:15px}
+.quem{background:var(--navy);color:#fff}
+.quem .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center}
+.quem img{width:200px;height:200px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid var(--ambar)}
+.quem h2{color:#fff!important}
+.quem p{color:#d9def0;margin:0 0 12px;font-size:17px}
+.quem .assin{color:var(--ambar);font-weight:800}
+.estoque-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.carro{background:#fff;border:1px solid var(--borda);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.carro img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#dde2ea;display:block}
+.carro .info{padding:14px 16px 16px}
+.carro h3{margin:0 0 4px;color:var(--navy);font-size:18px}
+.carro p{margin:0;color:var(--cinza);font-size:14px}
+.carro .tag{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--laranja)}
+.vazio{background:#fff;border:2px dashed var(--borda);border-radius:14px;padding:28px;text-align:center}
+.vazio h3{margin:0 0 6px;color:var(--navy)}
+.vazio p{margin:0 0 16px;color:var(--cinza)}
+.final{text-align:center}
+.final .acoes{justify-content:center}
+footer{background:var(--navy);color:#c9d0e3;font-size:14px;padding-block:28px calc(28px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+.flutuante{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.flutuante svg{width:30px;height:30px;fill:#fff}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:18px;padding-block:22px 36px;text-align:center}
+  .hero img.logo{max-width:300px}
+  .hero p.lead{margin-inline:auto}
+  .acoes{justify-content:center}
+  .garantias{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .estoque-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quem .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}
+  nav.menu{display:none}
+}
+@media (max-width:520px){
+  .garantias,.passos,.estoque-grade{grid-template-columns:1fr}
+  .acoes .btn{width:100%}
+  .marca span{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="img/icone.png" alt=""><span>BOA VIDA <b>REPASSES</b></span></a>
+    <nav class="menu" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#estoque">Estoque</a><a href="#quem-sou">Quem sou</a></nav>
+    <a class="btn btn-wa btn-pq" data-wa="topo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo.jpg" alt="Boa Vida Repasses: venda de veículos para revendedores" width="640" height="640">
+    <div>
+      <h1>Carros para revenda <em>com procedência</em></h1>
+      <p class="lead">Vendo carros para lojistas, revendedores e investidores. Todos com vistoria cautelar, sem pendência de documentação e sem adulteração de quilometragem.</p>
+      <div class="acoes">
+        <a class="btn btn-wa" data-wa="principal" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chamar no WhatsApp</a>
+        <a class="btn btn-ig" href="https://www.instagram.com/boavidarepasses/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.3 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.3-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>@boavidarepasses</a>
+      </div>
+      <p class="publico">Venda exclusiva para <b>lojistas, revendedores e investidores</b> · Nova Iguaçu/RJ</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como-funciona">
+  <div class="wrap">
+    <h2>O que todo carro tem</h2>
+    <p class="sub">As regras são as mesmas para todos os carros do repasse.</p>
+    <div class="garantias">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Vistoria cautelar</h3><p>Todo carro tem laudo cautelar, e você vê o laudo antes de negociar.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg></div><h3>Sem pendência no documento</h3><p>Nenhum carro sai com pendência de documentação. O documento é liberado na hora.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Km original</h3><p>Nada de quilometragem adulterada. O km do anúncio é o km do carro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="sub">Direto, sem intermediário.</p>
+    <ol class="passos">
+      <li><b>Veja o carro</b><span>Fotos, laudo e detalhes de cada carro aqui no site.</span></li>
+      <li><b>Negocie no WhatsApp</b><span>O valor é combinado direto comigo. Não aceito troca.</span></li>
+      <li><b>Pague por PIX ou TED</b><span>Pagamento à vista, por PIX ou TED.</span></li>
+      <li><b>Retire o carro</b><span>Retirada em Nova Iguaçu/RJ, com o documento liberado na hora.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="estoque" style="padding-top:0">
+  <div class="wrap">
+    <h2>Carros disponíveis</h2>
+    <p class="sub">O valor de cada carro é passado no grupo e no WhatsApp.</p>
+    <div id="lista-estoque"></div>
+  </div>
+</section>
+
+<section class="band quem" id="quem-sou">
+  <div class="wrap">
+    <img src="img/logo.jpg" alt="Fernando, da Boa Vida Repasses">
+    <div>
+      <h2>Quem está por trás</h2>
+      <p>Estou há mais de 10 anos no ramo de veículos. No repasse, trabalho com uma regra simples: só vendo carro com vistoria cautelar, sem pendência de documentação e com o km original.</p>
+      <p>Se você é lojista, revendedor ou investidor, me chama. A negociação é direta comigo.</p>
+      <p class="assin">Fernando · Boa Vida Repasses</p>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Quer receber os carros antes de todo mundo?</h2>
+    <p class="sub">Me chama no WhatsApp e diga que é lojista ou revendedor.</p>
+    <div class="acoes">
+      <a class="btn btn-wa" data-wa="final" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:#fff">Boa Vida Repasses</b> · venda de veículos para revendedores · Nova Iguaçu/RJ</span>
+    <span><a href="https://www.instagram.com/boavidarepasses/" target="_blank" rel="noopener">@boavidarepasses</a> · <a data-wa="rodape" href="#">(21) 98136-0164</a></span>
+  </div>
+</footer>
+
+<a class="flutuante" data-wa="flutuante" href="#" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+{
+  const FONE = "5521981360164";
+  // Carros do repasse: {pasta, nome, versao, ano, km, cambio, foto}. Vazio = mostra o aviso.
+  const CARROS = [];
+  const msg = "Olá, Fernando! Vim pelo site da Boa Vida Repasses e quero receber os carros do repasse.";
+  const link = "https://wa.me/" + FONE + "?text=" + encodeURIComponent(msg);
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = link; a.target = "_blank"; a.rel = "noopener"; });
+
+  const alvo = document.getElementById("lista-estoque");
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  if (!CARROS.length) {
+    alvo.innerHTML = '<div class="vazio"><h3>Novos carros entram aqui em breve</h3><p>Cada carro chega com fotos e laudo cautelar. Para saber primeiro, me chama no WhatsApp.</p><a class="btn btn-wa" href="' + link + '" target="_blank" rel="noopener">Quero receber os carros</a></div>';
+  } else {
+    alvo.innerHTML = '<div class="estoque-grade">' + CARROS.map((c) =>
+      '<a class="carro" href="' + esc(c.pasta) + '/"><img src="' + esc(c.pasta) + '/' + esc(c.foto || "site1.jpg") + '" alt="' + esc(c.nome) + '" loading="lazy"><div class="info"><h3>' + esc(c.nome) + '</h3><p>' + esc(c.versao) + '</p><p>' + esc(c.ano) + ' · ' + esc(c.km) + ' km · ' + esc(c.cambio) + '</p><span class="tag">Ver fotos e laudo →</span></div></a>'
+    ).join("") + '</div>';
+  }
+}
+</script>
+</body>
+</html>
