@@ -7,6 +7,8 @@ Site em boavidarepasses.com.br (GitHub Pages). Marca separada da House Car: nada
 2. Incluir o carro em `ferramentas/carros.json` (nome, versao, ano, km, cambio, combustivel, cor, portas, fotos, selos, laudo {empresa, data, resultado}, opcionais, status).
 3. Rodar `python3 ferramentas/gerar.py` e publicar.
 
+Fotos: sem nenhum selo da loja (ex.: "PREÇO REAL"). Se a foto vier com selo, tirar antes de publicar. A placa fica coberta pela moldura da financeira.
+
 Página do carro: sem preço (o valor vai no grupo/WhatsApp), `noindex`, botão "Negociar no WhatsApp" com o carro na mensagem.
 
 ## Carro vendido
