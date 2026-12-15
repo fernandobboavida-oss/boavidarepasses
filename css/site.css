@@ -139,3 +139,43 @@ footer a{color:#fff}
   .laudo-box img{max-width:200px}
 }
 section[id]{scroll-margin-top:72px}
+/* v9: topo, faixa de credibilidade, cartões do estoque */
+.btn-carros{background:var(--laranja);color:#fff}
+.btn-carros:hover{filter:brightness(1.06)}
+.btn .qtd{font-weight:800}
+.so-celular{display:none}
+.acoes-menores{margin-top:12px}
+.faixa{background:var(--navy);color:#fff}
+.faixa .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-block:18px}
+.faixa .wrap>div{padding:6px 14px;border-left:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column}
+.faixa .wrap>div:first-child{border-left:0}
+.faixa b{font-size:18px;color:var(--ambar)}
+.faixa span{font-size:14px;opacity:.85}
+.est-topo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.contador-est{font-size:14px;font-weight:700;color:var(--verde)}
+.estoque-grade.um{grid-template-columns:minmax(0,420px);justify-content:center}
+.carro{color:inherit}
+.carro-foto{position:relative;display:block}
+.selo-disp{position:absolute;top:10px;left:10px;z-index:1;background:var(--verde);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.carro h3 a{color:inherit;text-decoration:none}
+.carro p.mini{margin-top:8px;font-size:13px}
+.carro-acoes{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.carro-acoes .btn{width:100%}
+.flutuante{transition:opacity .2s,transform .2s}
+.flutuante.escondido{opacity:0;transform:scale(.6);pointer-events:none}
+@media (max-width:860px){
+  .so-celular{display:inline-flex}
+  .so-pc{display:none}
+  .hero img.logo{max-width:210px}
+  .hero .wrap{gap:10px;padding-block:14px 26px}
+  .hero h1{font-size:30px;margin-bottom:10px}
+  .hero p.lead{font-size:16px;margin-bottom:16px}
+  .acoes-hero .btn{width:100%}
+  .acoes-menores{justify-content:center}
+  .faixa .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+  .faixa .wrap>div:nth-child(3){border-left:0}
+  .est-topo{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.flutuante{transition:none}}
+@media (max-width:520px){.acoes-menores{flex-wrap:nowrap;gap:8px}.acoes-menores .btn{width:auto;flex:1 1 0;padding:0 10px;font-size:13px}}
+#estoque .est-topo{justify-content:center;text-align:center}#estoque p.sub{text-align:center}
