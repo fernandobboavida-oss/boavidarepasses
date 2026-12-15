@@ -50,7 +50,7 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=13">
+<link rel="stylesheet" href="../../css/site.css?v=14">
 </head>
 <body data-pagina="carro" data-carro="{html.escape(c['nome'])}">
 <header class="topo">
@@ -135,7 +135,7 @@ def pagina(slug, c):
   document.addEventListener("keydown", (e) => {{ if (e.key === "ArrowLeft") ir(atual() - 1); if (e.key === "ArrowRight") ir(atual() + 1); }});
 }}
 </script>
-<script src="../../js/rastreio.js?v=2" defer></script>
+<script src="../../js/rastreio.js?v=4" defer></script>
 </body>
 </html>
 '''
@@ -149,7 +149,8 @@ def main():
         open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(pagina(slug, c))
         if c.get("status", "disponivel") == "disponivel":
             lista.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
-                          "km": km(c["km"]), "cambio": c["cambio"], "foto": "site1.jpg"})
+                          "km": km(c["km"]), "cambio": c["cambio"], "foto": "site1.jpg",
+                          "chips": c.get("selos", [])})
         print("ok", slug)
     p = os.path.join(RAIZ, "index.html")
     s = open(p, encoding="utf-8").read()

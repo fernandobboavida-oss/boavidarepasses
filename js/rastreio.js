@@ -37,7 +37,7 @@
     var h = a.getAttribute("href") || "";
     var onde = local(a);
     if (h.indexOf("chat.whatsapp.com") > -1) evento("grupo_" + onde);
-    else if (h.indexOf("wa.me") > -1) evento(a.closest(".carro-acoes,.barra-carro") ? "consulta_valor" : "whatsapp_" + onde);
+    else if (h.indexOf("wa.me") > -1) evento(a.closest(".carro-acoes,.barra-carro") ? "consulta_valor" : a.id === "btn-interesse" ? "interesse" : "whatsapp_" + onde);
     else if (h.indexOf("instagram.com") > -1) evento("instagram_" + onde);
     else if (h.indexOf("laudo-cautelar.pdf") > -1) evento("laudo");
     else if (h.indexOf("#estoque") > -1) evento("ver_carros_" + onde);
@@ -53,7 +53,7 @@
   box.setAttribute("role", "region");
   box.setAttribute("aria-label", "Aviso de cookies");
   var barra = !!document.querySelector(".barra-carro") && window.matchMedia("(max-width:860px)").matches;
-  box.style.cssText = "position:fixed;left:12px;right:" + (barra ? "12px" : "88px") + ";bottom:calc(" + (barra ? "80px" : "16px") + " + env(safe-area-inset-bottom,0px));z-index:20;max-width:460px;background:rgba(17,35,69,.95);color:#fff;border-radius:10px;padding:6px 8px 6px 12px;font:13px/1.3 Inter,system-ui,sans-serif;display:flex;gap:8px;align-items:center";
+  box.style.cssText = "position:fixed;left:0;right:0;bottom:" + (barra ? "calc(72px + env(safe-area-inset-bottom,0px))" : "0") + ";z-index:20;background:rgba(17,35,69,.96);color:#fff;padding:6px max(12px,env(safe-area-inset-left,0px)) " + (barra ? "6px" : "calc(6px + env(safe-area-inset-bottom,0px))") + ";font:12px/1.3 Inter,system-ui,sans-serif;display:flex;gap:10px;align-items:center;justify-content:center";
   var p = document.createElement("p");
   p.style.cssText = "margin:0;flex:1 1 auto";
   p.appendChild(document.createTextNode("Uso cookies para medir as visitas. "));
@@ -62,9 +62,11 @@
   p.appendChild(l);
   var b = document.createElement("button");
   b.type = "button"; b.textContent = "Ok";
-  b.style.cssText = "flex:none;background:#fff;color:#112345;border:0;border-radius:8px;padding:0 16px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:40px";
-  b.onclick = function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} box.remove(); };
+  b.style.cssText = "flex:none;background:#fff;color:#112345;border:0;border-radius:8px;padding:0 16px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:34px";
+  var flut = document.querySelector(".flutuante");
+  if (flut) flut.style.visibility = "hidden";
+  b.onclick = function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} box.remove(); document.body.style.paddingBottom = ""; if (flut) flut.style.visibility = ""; };
   box.appendChild(p); box.appendChild(b);
-  var add = function () { document.body.appendChild(box); };
+  var add = function () { document.body.appendChild(box); document.body.style.paddingBottom = (box.offsetHeight + (barra ? 72 : 0)) + "px"; };
   if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
 })();
