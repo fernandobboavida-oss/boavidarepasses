@@ -22,6 +22,7 @@
   function local(el) {
     if (el.closest("header")) return "topo";
     if (el.closest(".flutuante")) return "flutuante";
+    if (el.closest(".barra-home")) return "barra";
     if (el.closest("footer")) return "rodape";
     var s = el.closest("section");
     if (!s) return "outro";
@@ -65,8 +66,8 @@
   b.style.cssText = "flex:none;background:#fff;color:#112345;border:0;border-radius:8px;padding:0 16px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:34px";
   var flut = document.querySelector(".flutuante");
   if (flut) flut.style.visibility = "hidden";
-  b.onclick = function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} box.remove(); document.body.style.paddingBottom = ""; if (flut) flut.style.visibility = ""; };
+  b.onclick = function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} box.remove(); document.body.style.paddingBottom = ""; document.documentElement.style.removeProperty("--cookie-h"); if (flut) flut.style.visibility = ""; };
   box.appendChild(p); box.appendChild(b);
-  var add = function () { document.body.appendChild(box); document.body.style.paddingBottom = (box.offsetHeight + (barra ? 72 : 0)) + "px"; };
+  var add = function () { document.body.appendChild(box); document.body.style.paddingBottom = (box.offsetHeight + (barra ? 72 : 0) + (document.querySelector(".barra-home") && window.matchMedia("(max-width:860px)").matches ? 64 : 0)) + "px"; document.documentElement.style.setProperty("--cookie-h", box.offsetHeight + "px"); };
   if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
 })();

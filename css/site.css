@@ -212,3 +212,14 @@ section[id]{scroll-margin-top:72px}
   header.topo .btn-pq{padding:0 12px;font-size:13px}
 }
 @media (max-width:520px){.acoes-menores{justify-content:center}.acoes-menores .btn{flex:0 0 auto;width:auto;padding:0 18px}}
+/* v16: barra fixa da página inicial (celular) */
+.barra-home{display:none}
+@media (max-width:860px){
+  .barra-home{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:var(--cookie-h,0px);z-index:7;background:rgba(255,255,255,.97);border-top:1px solid var(--borda);padding:8px max(16px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));transition:transform .2s}
+  .barra-home.oculta{transform:translateY(110%);pointer-events:none}
+  .barra-home .btn-grupo{flex:1 1 auto;min-height:46px}
+  .barra-wa{flex:0 0 46px;width:46px;min-height:46px;padding:0}
+  .barra-wa svg{width:24px;height:24px}
+  body:has(.barra-home){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.barra-home{transition:none}}
