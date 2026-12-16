@@ -223,3 +223,10 @@ section[id]{scroll-margin-top:72px}
   body:has(.barra-home){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.barra-home{transition:none}}
+/* v17: vídeos na página do carro */
+.videos-grade{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;justify-content:center}
+.videos-grade figure{margin:0}
+.videos-grade video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#0b1830;display:block}
+.videos-grade figcaption{text-align:center;font-weight:700;color:var(--navy);margin-top:8px}
+.videos-carro h2,.videos-carro p.sub{text-align:center}
+@media (max-width:520px){.videos-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}

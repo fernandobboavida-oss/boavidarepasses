@@ -44,6 +44,10 @@
     else if (h.indexOf("#estoque") > -1) evento("ver_carros_" + onde);
     else if (h.indexOf("estoque/") > -1) evento("abrir_carro");
   }, true);
+  document.addEventListener("play", function (ev) {
+    var v = ev.target; if (!v || !v.getAttribute) return;
+    var n = v.getAttribute("data-video"); if (n && !v.__contado) { v.__contado = 1; evento("video_" + n); }
+  }, true);
 
   // Aviso de cookies
   var KEY = "bvr_cookies_ok", visto = false;

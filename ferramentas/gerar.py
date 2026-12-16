@@ -50,7 +50,7 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="stylesheet" href="../../css/site.css?v=17">
 </head>
 <body data-pagina="carro" data-carro="{html.escape(c['nome'])}">
 <header class="topo">
@@ -83,6 +83,14 @@ def pagina(slug, c):
     </div>
   </section>
 
+  {"" if not c.get("videos") else f'''<section class="band videos-carro" style="padding-top:0">
+    <h2>Vídeos do carro</h2>
+    <p class="sub">Eu mostrando o carro por fora e por dentro, com os detalhes. Os vídeos têm legenda.</p>
+    <div class="videos-grade">
+      <figure><video controls playsinline preload="none" poster="externo-capa.jpg" data-video="externo"><source src="externo.mp4" type="video/mp4"></video><figcaption>Por fora</figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="interno-capa.jpg" data-video="interno"><source src="interno.mp4" type="video/mp4"></video><figcaption>Por dentro</figcaption></figure>
+    </div>
+  </section>'''}
   <section class="band" style="padding-top:0">
     <h2>Laudo cautelar</h2>
     <div class="laudo-box">
@@ -135,7 +143,7 @@ def pagina(slug, c):
   document.addEventListener("keydown", (e) => {{ if (e.key === "ArrowLeft") ir(atual() - 1); if (e.key === "ArrowRight") ir(atual() + 1); }});
 }}
 </script>
-<script src="../../js/rastreio.js?v=5" defer></script>
+<script src="../../js/rastreio.js?v=6" defer></script>
 </body>
 </html>
 '''

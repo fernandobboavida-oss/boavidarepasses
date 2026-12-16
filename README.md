@@ -9,6 +9,8 @@ Site em boavidarepasses.com.br (GitHub Pages). Marca separada da House Car: nada
 
 Fotos: sem nenhum selo da loja (ex.: "PREÇO REAL"). Se a foto vier com selo, tirar antes de publicar. A placa fica coberta pela moldura da financeira.
 
+Vídeos (opcional, `"videos": true`): `externo.mp4` e `interno.mp4` com legenda embutida, mais as capas `externo-capa.jpg` e `interno-capa.jpg` (720x1280, fundo azul da marca, "VEJA POR FORA"/"VEJA POR DENTRO"). Sem selo da loja nas capas.
+
 Página do carro: sem preço (o valor vai no grupo/WhatsApp), `noindex`, botão "Negociar no WhatsApp" com o carro na mensagem.
 
 ## Carro vendido
