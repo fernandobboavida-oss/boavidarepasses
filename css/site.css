@@ -211,3 +211,4 @@ section[id]{scroll-margin-top:72px}
   .marca span{font-size:13px;white-space:nowrap}
   header.topo .btn-pq{padding:0 12px;font-size:13px}
 }
+@media (max-width:520px){.acoes-menores{justify-content:center}.acoes-menores .btn{flex:0 0 auto;width:auto;padding:0 18px}}
