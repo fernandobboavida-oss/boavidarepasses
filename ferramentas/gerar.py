@@ -50,13 +50,13 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=17">
+<link rel="stylesheet" href="../../css/site.css?v=18">
 </head>
 <body data-pagina="carro" data-carro="{html.escape(c['nome'])}">
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="../../"><img src="../../img/icone.png" alt=""><span>BOA VIDA <b>REPASSES</b></span></a>
-    <nav class="menu" aria-label="Seções"><a href="../../#como-funciona">Como funciona</a><a href="../../#estoque">Estoque</a><a href="../../#quem-sou">Quem sou</a></nav>
+    <nav class="menu" aria-label="Seções"><a href="../../#estoque">Carros disponíveis</a><a href="../../#como-funciona">Como funciona</a><a href="../../#quem-sou">Quem sou</a></nav>
     <a class="btn btn-wa btn-pq" href="{wa}" target="_blank" rel="noopener">{WA_SVG}WhatsApp</a>
   </div>
 </header>
