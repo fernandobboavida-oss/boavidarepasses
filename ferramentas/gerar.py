@@ -85,7 +85,7 @@ def pagina(slug, c):
     </div>
   </section>
 
-  {"" if not c.get("videos") else f'''<section class="band videos-carro" style="padding-top:0">
+  {"" if (vendido or not c.get("videos")) else f'''<section class="band videos-carro" style="padding-top:0">
     <h2>Vídeos do carro</h2>
     <p class="sub">Eu mostrando o carro por fora e por dentro, com os detalhes. Os vídeos têm legenda.</p>
     <div class="videos-grade">
