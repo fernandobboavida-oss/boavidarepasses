@@ -14,4 +14,4 @@ Vídeos (opcional, `"videos": true`): `externo.mp4` e `interno.mp4` com legenda 
 Página do carro: sem preço (o valor vai no grupo/WhatsApp), `noindex`, botão "Negociar no WhatsApp" com o carro na mensagem.
 
 ## Carro vendido
-Trocar `status` para `"vendido"` e gerar de novo: o carro sai do estoque e a página avisa que foi vendido. Conferência diária pelo site da loja (houseiguacucar.com.br/Veiculos): carro do repasse que sumiu de lá é marcado como vendido.
+Trocar `status` para `"vendido"` (e, se souber, `"vendido_em": "dd/mm/aaaa"`) e gerar de novo: o carro sai do estoque, a página avisa que foi vendido e ele entra em "Últimos repasses" na página inicial (os 6 mais recentes). Conferência diária pelo site da loja (houseiguacucar.com.br/Veiculos): carro do repasse que sumiu de lá é marcado como vendido.

@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="css/site.css?v=18">
+<link rel="stylesheet" href="css/site.css?v=19">
 </head>
 <body data-pagina="inicio">
 
@@ -58,6 +58,15 @@
     <p class="sub">O valor de cada carro é passado no grupo e no WhatsApp.</p>
     <div id="lista-estoque"></div>
     <div class="interesse"><p><b>Não encontrou o carro que procura?</b> Me diga o perfil que você costuma comprar e eu aviso quando entrar.</p><a class="btn btn-pq btn-laudo" id="btn-interesse" href="#">Informar meu interesse</a></div>
+  </div>
+</section>
+
+<section class="band" id="repassados" hidden>
+  <div class="wrap">
+    <h2>Últimos repasses</h2>
+    <p class="sub">Carros que já saíram por aqui. O valor fica entre mim e o comprador.</p>
+    <div class="vendidos-grade" id="lista-vendidos"></div>
+    <div class="perdeu"><p><b>Perdeu esse?</b> Os próximos carros e os valores saem primeiro no grupo.</p><a class="btn btn-grupo" href="https://chat.whatsapp.com/CIY8oOXOER24iEDY2fz8aT" target="_blank" rel="noopener">Quero receber os próximos repasses</a></div>
   </div>
 </section>
 
@@ -142,6 +151,7 @@
 {
   const FONE = "5521981360164";
   // Carros do repasse: {pasta, nome, versao, ano, km, cambio, foto}. Vazio = mostra o aviso.
+  const VENDIDOS = [{"pasta": "estoque/city-2015", "nome": "Honda City 2015", "versao": "EX 1.5 16V", "ano": "2015/2015", "km": "180.642", "foto": "site1.jpg", "quando": ""}];
   const CARROS = [{"pasta": "estoque/ka-2019", "nome": "Ford Ka 2019", "versao": "Titanium 1.5 12V", "ano": "2019/2019", "km": "212.945", "cambio": "Automático", "foto": "site1.jpg", "chips": ["GNV no documento", "Manual e chave reserva", "Sem passagem por leilão"]}];
   const msg = "Olá, Fernando! Vim pelo site da Boa Vida Repasses e quero receber os carros do repasse.";
   const link = "https://wa.me/" + FONE + "?text=" + encodeURIComponent(msg);
@@ -167,8 +177,14 @@
   }
   const msgI = "Olá, Fernando! Quero receber oportunidades de repasse com este perfil:\nModelos de interesse: \nFaixa de preço: \nAno mínimo: \nCidade: ";
   const bi = document.getElementById("btn-interesse"); bi.href = "https://wa.me/" + FONE + "?text=" + encodeURIComponent(msgI); bi.target = "_blank"; bi.rel = "noopener";
-  const alvo = document.getElementById("lista-estoque");
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  if (VENDIDOS.length) {
+    document.getElementById("repassados").hidden = false;
+    document.getElementById("lista-vendidos").innerHTML = VENDIDOS.map((v) =>
+      '<a class="vendido" href="' + esc(v.pasta) + '/"><span class="foto"><img src="' + esc(v.pasta) + '/' + esc(v.foto) + '" alt="' + esc(v.nome) + '" loading="lazy"><span class="selo-rep">Repassado</span></span><b>' + esc(v.nome) + '</b><span>' + esc(v.versao) + ' · ' + esc(v.km) + ' km' + (v.quando ? ' · vendido em ' + esc(v.quando) : '') + '</span></a>'
+    ).join("");
+  }
+  const alvo = document.getElementById("lista-estoque");
   if (!CARROS.length) {
     alvo.innerHTML = '<div class="vazio"><h3>Novos carros entram aqui em breve</h3><p>Cada carro chega com fotos e laudo cautelar. Para saber primeiro, me chama no WhatsApp.</p><a class="btn btn-wa" href="' + link + '" target="_blank" rel="noopener">Quero receber os carros</a></div>';
   } else {
@@ -176,7 +192,7 @@
     alvo.innerHTML = '<div class="estoque-grade' + (CARROS.length === 1 ? ' um' : '') + '">' + CARROS.map((c) =>
       '<div class="carro"><a class="carro-foto" href="' + esc(c.pasta) + '/"><span class="selo-disp">Disponível</span><img src="' + esc(c.pasta) + '/' + esc(c.foto || "site1.jpg") + '" alt="' + esc(c.nome) + '" loading="lazy"></a><div class="info"><h3><a href="' + esc(c.pasta) + '/">' + esc(c.nome) + '</a></h3><p>' + esc(c.versao) + '</p><p>' + esc(c.ano) + ' · ' + esc(c.km) + ' km · ' + esc(c.cambio) + '</p>' + ((c.chips && c.chips.length) ? '<div class="chips">' + c.chips.map((t) => '<span>' + esc(t) + '</span>').join('') + '</div>' : '') + '<p class="mini">Laudo cautelar disponível · Nova Iguaçu/RJ</p><div class="carro-acoes"><a class="btn btn-pq btn-laudo" href="' + esc(c.pasta) + '/">Ver fotos e laudo</a><a class="btn btn-pq btn-wa" href="' + zap(c) + '" target="_blank" rel="noopener">Consultar valor no WhatsApp</a></div></div></div>'
     ).join("") + '</div>';
-    if (window.__obsFlut) document.querySelectorAll('.carro-acoes, .final .acoes, .interesse').forEach(window.__obsFlut);
+    if (window.__obsFlut) document.querySelectorAll('.carro-acoes, .final .acoes, .interesse, .perdeu').forEach(window.__obsFlut);
   }
 }
 </script>

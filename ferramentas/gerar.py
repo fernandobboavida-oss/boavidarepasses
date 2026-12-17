@@ -50,7 +50,7 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=18">
+<link rel="stylesheet" href="../../css/site.css?v=19">
 </head>
 <body data-pagina="carro" data-carro="{html.escape(c['nome'])}">
 <header class="topo">
@@ -152,6 +152,7 @@ def pagina(slug, c):
 def main():
     dados = json.load(open(os.path.join(RAIZ, "ferramentas", "carros.json"), encoding="utf-8"))
     lista = []
+    vendidos = []
     for slug, c in dados.items():
         pasta = os.path.join(RAIZ, "estoque", slug)
         open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(pagina(slug, c))
@@ -159,13 +160,19 @@ def main():
             lista.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
                           "km": km(c["km"]), "cambio": c["cambio"], "foto": "site1.jpg",
                           "chips": c.get("selos", [])})
+        elif c.get("status") == "vendido":
+            vendidos.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
+                             "km": km(c["km"]), "foto": "site1.jpg", "quando": c.get("vendido_em", "")})
         print("ok", slug)
     p = os.path.join(RAIZ, "index.html")
     s = open(p, encoding="utf-8").read()
     s, k = re.subn(r"const CARROS = \[.*?\];", "const CARROS = " + json.dumps(lista, ensure_ascii=False) + ";", s, flags=re.S)
     assert k == 1
+    vendidos.sort(key=lambda v: "-".join(reversed(v["quando"].split("/"))) if v["quando"] else "", reverse=True)
+    s, k = re.subn(r"const VENDIDOS = \[.*?\];", "const VENDIDOS = " + json.dumps(vendidos[:6], ensure_ascii=False) + ";", s, flags=re.S)
+    assert k == 1
     open(p, "w", encoding="utf-8").write(s)
-    print("estoque:", len(lista), "carro(s)")
+    print("estoque:", len(lista), "carro(s) · vendidos:", len(vendidos))
 
 
 if __name__ == "__main__":
