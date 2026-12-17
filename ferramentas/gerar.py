@@ -158,6 +158,13 @@ def main():
     for slug, c in dados.items():
         pasta = os.path.join(RAIZ, "estoque", slug)
         open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(pagina(slug, c))
+        if c.get("status") == "vendido":
+            # carro repassado não mostra laudo nem vídeos: os arquivos saem do site
+            for f in ("laudo-cautelar.pdf", "laudo-capa.jpg", "externo.mp4", "interno.mp4", "externo-capa.jpg", "interno-capa.jpg"):
+                fp = os.path.join(pasta, f)
+                if os.path.exists(fp):
+                    os.remove(fp)
+                    print("  apagado (vendido):", slug, f)
         if c.get("status", "disponivel") == "disponivel":
             lista.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
                           "km": km(c["km"]), "cambio": c["cambio"], "foto": "site1.jpg",
