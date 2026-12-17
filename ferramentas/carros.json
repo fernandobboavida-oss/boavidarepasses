@@ -83,5 +83,80 @@
   ],
   "status": "disponivel",
   "videos": true
+ },
+ "city-2015": {
+  "nome": "Honda City 2015",
+  "versao": "EX 1.5 16V",
+  "ano": "2015/2015",
+  "km": 180642,
+  "cambio": "Automático CVT",
+  "combustivel": "Flex e GNV",
+  "cor": "Preto fosco",
+  "portas": 4,
+  "fotos": 10,
+  "selos": [
+   "GNV no documento",
+   "Sem passagem por leilão"
+  ],
+  "laudo": {
+   "empresa": "3ª Visão",
+   "data": "07/11/2026",
+   "resultado": "Aprovado com apontamento",
+   "obs": "O carro já teve uma batida na traseira, já reparada."
+  },
+  "opcionais": [
+   [
+    "Conforto",
+    [
+     "Bancos de couro",
+     "Banco traseiro bipartido",
+     "Encosto de cabeça traseiro",
+     "Volante com regulagem de altura",
+     "Porta-copos",
+     "Insulfilm"
+    ]
+   ],
+   [
+    "Clima e vidros",
+    [
+     "Ar-condicionado digital",
+     "Desembaçador traseiro",
+     "Vidros elétricos",
+     "Vidros elétricos traseiros",
+     "Retrovisores elétricos",
+     "Travas elétricas"
+    ]
+   ],
+   [
+    "Segurança",
+    [
+     "Airbag motorista",
+     "Airbag passageiro",
+     "Freios ABS",
+     "Alarme"
+    ]
+   ],
+   [
+    "Tecnologia",
+    [
+     "Entrada USB",
+     "Controle de som no volante",
+     "Computador de bordo",
+     "Controle de velocidade"
+    ]
+   ],
+   [
+    "Mecânica e externo",
+    [
+     "Direção elétrica",
+     "Rodas de liga leve",
+     "Farol de neblina",
+     "Farol de milha",
+     "Para-choques na cor do veículo"
+    ]
+   ]
+  ],
+  "status": "vendido",
+  "videos": true
  }
 }
