@@ -30,7 +30,7 @@ def pagina(slug, c):
     fotos = "".join(f'<img src="site{i}.jpg" alt="{E(nome)}, foto {i}" loading="{"eager" if i == 1 else "lazy"}">' for i in range(1, c["fotos"] + 1))
     minis = "".join(f'<button type="button" data-i="{i-1}" aria-label="Foto {i}"><img src="site{i}.jpg" alt="" loading="lazy"></button>' for i in range(1, c["fotos"] + 1))
     lau = c["laudo"]
-    selos = f'<span class="selo ok">Laudo cautelar: {E(lau["resultado"].lower())}</span>' + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
+    selos = ("" if vendido else f'<span class="selo ok">Laudo cautelar: {E(lau["resultado"].lower())}</span>') + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
     dados = [("Ano", c["ano"])] + ([] if vendido else [("Km", km(c["km"]))]) + [("Câmbio", c["cambio"]), ("Combustível", c["combustivel"])]
     if c.get("cor"): dados.append(("Cor", c["cor"]))
     if c.get("portas"): dados.append(("Portas", str(c["portas"])))
@@ -46,9 +46,9 @@ def pagina(slug, c):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>{E(nome)} {E(ver)} · Boa Vida Repasses</title>
-<meta name="description" content="{E(nome)} {E(ver)}, {"" if vendido else km(c['km']) + " km, "}{E(c['cambio'].lower())}. Fotos e laudo cautelar. Venda para revendedores.">
+<meta name="description" content="{E(nome)} {E(ver)}, {"" if vendido else km(c['km']) + " km, "}{E(c['cambio'].lower())}. {"Já repassado." if vendido else "Fotos e laudo cautelar."} Venda para revendedores.">
 <meta property="og:title" content="{E(nome)} {E(ver)} · Boa Vida Repasses">
-<meta property="og:description" content="{"" if vendido else km(c['km']) + " km · "}{E(c['cambio'])} · laudo cautelar. Venda para lojistas e revendedores.">
+<meta property="og:description" content="{"" if vendido else km(c['km']) + " km · "}{E(c['cambio'])} · {"já repassado" if vendido else "laudo cautelar"}. Venda para lojistas e revendedores.">
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
@@ -93,7 +93,7 @@ def pagina(slug, c):
       <figure><video controls playsinline preload="none" poster="interno-capa.jpg" data-video="interno"><source src="interno.mp4" type="video/mp4"></video><figcaption>Por dentro</figcaption></figure>
     </div>
   </section>'''}
-  <section class="band" style="padding-top:0">
+  {"" if vendido else f'''  <section class="band" style="padding-top:0">
     <h2>Laudo cautelar</h2>
     <div class="laudo-box">
       <a href="laudo-cautelar.pdf" target="_blank" rel="noopener"><img src="laudo-capa.jpg" alt="Primeira página do laudo cautelar" loading="lazy"></a>
@@ -103,7 +103,7 @@ def pagina(slug, c):
         <a class="btn btn-laudo" href="laudo-cautelar.pdf" target="_blank" rel="noopener">Abrir o laudo completo</a>
       </div>
     </div>
-  </section>
+  </section>'''}
 
   {f'<section class="band" style="padding-top:0"><h2>Opcionais</h2><div class="opc">{opc}</div></section>' if opc else ""}
 
