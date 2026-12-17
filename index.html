@@ -151,7 +151,7 @@
 {
   const FONE = "5521981360164";
   // Carros do repasse: {pasta, nome, versao, ano, km, cambio, foto}. Vazio = mostra o aviso.
-  const VENDIDOS = [{"pasta": "estoque/city-2015", "nome": "Honda City 2015", "versao": "EX 1.5 16V", "ano": "2015/2015", "km": "180.642", "foto": "site1.jpg", "quando": ""}];
+  const VENDIDOS = [{"pasta": "estoque/city-2015", "nome": "Honda City 2015", "versao": "EX 1.5 16V", "ano": "2015/2015", "foto": "site1.jpg", "quando": ""}];
   const CARROS = [{"pasta": "estoque/ka-2019", "nome": "Ford Ka 2019", "versao": "Titanium 1.5 12V", "ano": "2019/2019", "km": "212.945", "cambio": "Automático", "foto": "site1.jpg", "chips": ["GNV no documento", "Manual e chave reserva", "Sem passagem por leilão"]}];
   const msg = "Olá, Fernando! Vim pelo site da Boa Vida Repasses e quero receber os carros do repasse.";
   const link = "https://wa.me/" + FONE + "?text=" + encodeURIComponent(msg);
@@ -181,7 +181,7 @@
   if (VENDIDOS.length) {
     document.getElementById("repassados").hidden = false;
     document.getElementById("lista-vendidos").innerHTML = VENDIDOS.map((v) =>
-      '<a class="vendido" href="' + esc(v.pasta) + '/"><span class="foto"><img src="' + esc(v.pasta) + '/' + esc(v.foto) + '" alt="' + esc(v.nome) + '" loading="lazy"><span class="selo-rep">Repassado</span></span><b>' + esc(v.nome) + '</b><span>' + esc(v.versao) + ' · ' + esc(v.km) + ' km' + (v.quando ? ' · vendido em ' + esc(v.quando) : '') + '</span></a>'
+      '<a class="vendido" href="' + esc(v.pasta) + '/"><span class="foto"><img src="' + esc(v.pasta) + '/' + esc(v.foto) + '" alt="' + esc(v.nome) + '" loading="lazy"><span class="selo-rep">Repassado</span></span><b>' + esc(v.nome) + '</b><span>' + esc(v.versao) + ' · ' + esc(v.ano) + (v.quando ? ' · vendido em ' + esc(v.quando) : '') + '</span></a>'
     ).join("");
   }
   const alvo = document.getElementById("lista-estoque");

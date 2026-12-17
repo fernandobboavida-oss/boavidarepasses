@@ -23,13 +23,15 @@ WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0
 def pagina(slug, c):
     nome, ver = c["nome"], c["versao"]
     vendido = c.get("status") == "vendido"
-    msg = f"Olá, Fernando! Vim pelo site da Boa Vida Repasses e quero negociar o {nome} {ver} ({km(c['km'])} km)."
+    msg = (f"Olá, Fernando! Vim pelo site da Boa Vida Repasses. Vi que o {nome} já foi repassado e quero saber dos próximos carros."
+           if c.get("status") == "vendido" else
+           f"Olá, Fernando! Vim pelo site da Boa Vida Repasses e quero negociar o {nome} {ver} ({km(c['km'])} km).")
     wa = f"https://wa.me/{FONE}?text=" + urllib.parse.quote(msg)
     fotos = "".join(f'<img src="site{i}.jpg" alt="{E(nome)}, foto {i}" loading="{"eager" if i == 1 else "lazy"}">' for i in range(1, c["fotos"] + 1))
     minis = "".join(f'<button type="button" data-i="{i-1}" aria-label="Foto {i}"><img src="site{i}.jpg" alt="" loading="lazy"></button>' for i in range(1, c["fotos"] + 1))
     lau = c["laudo"]
     selos = f'<span class="selo ok">Laudo cautelar: {E(lau["resultado"].lower())}</span>' + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
-    dados = [("Ano", c["ano"]), ("Km", km(c["km"])), ("Câmbio", c["cambio"]), ("Combustível", c["combustivel"])]
+    dados = [("Ano", c["ano"])] + ([] if vendido else [("Km", km(c["km"]))]) + [("Câmbio", c["cambio"]), ("Combustível", c["combustivel"])]
     if c.get("cor"): dados.append(("Cor", c["cor"]))
     if c.get("portas"): dados.append(("Portas", str(c["portas"])))
     dados_html = "".join(f"<li><small>{E(a)}</small><b>{E(b)}</b></li>" for a, b in dados)
@@ -44,9 +46,9 @@ def pagina(slug, c):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>{E(nome)} {E(ver)} · Boa Vida Repasses</title>
-<meta name="description" content="{E(nome)} {E(ver)}, {km(c['km'])} km, {E(c['cambio'].lower())}. Fotos e laudo cautelar. Venda para revendedores.">
+<meta name="description" content="{E(nome)} {E(ver)}, {"" if vendido else km(c['km']) + " km, "}{E(c['cambio'].lower())}. Fotos e laudo cautelar. Venda para revendedores.">
 <meta property="og:title" content="{E(nome)} {E(ver)} · Boa Vida Repasses">
-<meta property="og:description" content="{km(c['km'])} km · {E(c['cambio'])} · laudo cautelar. Venda para lojistas e revendedores.">
+<meta property="og:description" content="{"" if vendido else km(c['km']) + " km · "}{E(c['cambio'])} · laudo cautelar. Venda para lojistas e revendedores.">
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
@@ -162,7 +164,7 @@ def main():
                           "chips": c.get("selos", [])})
         elif c.get("status") == "vendido":
             vendidos.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
-                             "km": km(c["km"]), "foto": "site1.jpg", "quando": c.get("vendido_em", "")})
+                             "foto": "site1.jpg", "quando": c.get("vendido_em", "")})
         print("ok", slug)
     p = os.path.join(RAIZ, "index.html")
     s = open(p, encoding="utf-8").read()
