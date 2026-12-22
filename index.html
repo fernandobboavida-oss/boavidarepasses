@@ -151,8 +151,8 @@
 {
   const FONE = "5521981360164";
   // Carros do repasse: {pasta, nome, versao, ano, km, cambio, foto}. Vazio = mostra o aviso.
-  const VENDIDOS = [{"pasta": "estoque/city-2015", "nome": "Honda City 2015", "versao": "EX 1.5 16V", "ano": "2015/2015", "foto": "site1.jpg", "quando": ""}];
-  const CARROS = [{"pasta": "estoque/ka-2019", "nome": "Ford Ka 2019", "versao": "Titanium 1.5 12V", "ano": "2019/2019", "km": "212.945", "cambio": "Automático", "foto": "site1.jpg", "chips": ["GNV no documento", "Manual e chave reserva", "Sem passagem por leilão"]}];
+  const VENDIDOS = [];
+  const CARROS = [{"pasta": "estoque/ka-2019", "nome": "Ford Ka 2019", "versao": "Titanium 1.5 12V", "ano": "2019/2019", "km": "212.945", "cambio": "Automático", "foto": "site1.jpg", "chips": ["GNV no documento", "Manual e chave reserva", "Sem passagem por leilão"]}, {"pasta": "estoque/city-2015", "nome": "Honda City 2015", "versao": "EX 1.5 16V", "ano": "2015/2015", "km": "180.642", "cambio": "Automático CVT", "foto": "site1.jpg", "chips": ["GNV no documento", "Sem passagem por leilão"]}];
   const msg = "Olá, Fernando! Vim pelo site da Boa Vida Repasses e quero receber os carros do repasse.";
   const link = "https://wa.me/" + FONE + "?text=" + encodeURIComponent(msg);
   document.querySelectorAll("[data-wa]").forEach((a) => { a.href = link; a.target = "_blank"; a.rel = "noopener"; });
