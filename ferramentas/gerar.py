@@ -47,8 +47,6 @@ def pagina(slug, c):
     lau = c["laudo"]
     selos = ("" if vendido else f'<span class="selo ok">Laudo cautelar: {E(lau["resultado"].lower())}</span>') + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
     dados = [("Ano", c["ano"])] + ([] if vendido else [("Km", km(c["km"]))]) + [("Câmbio", c["cambio"]), ("Combustível", c["combustivel"])]
-    if c.get("cor"): dados.append(("Cor", c["cor"]))
-    if c.get("portas"): dados.append(("Portas", str(c["portas"])))
     dados_html = "".join(f"<li><small>{E(a)}</small><b>{E(b)}</b></li>" for a, b in dados)
     aviso = '<div class="vendido-aviso">Este carro já foi vendido. Veja os outros carros disponíveis.</div>' if vendido else ""
     botao = (f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{WA_SVG}Negociar no WhatsApp</a>'
@@ -66,7 +64,7 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=19">
+<link rel="stylesheet" href="../../css/site.css?v=20">
 </head>
 <body data-pagina="carro" data-carro="{html.escape(c['nome'])}">
 <header class="topo">
@@ -94,8 +92,8 @@ def pagina(slug, c):
       <p class="versao">{E(ver)}</p>
       <ul class="dados">{dados_html}</ul>
       <div class="selos">{selos}</div>
-      {"" if vendido else '<div class="valor"><p><b>Valor:</b> passado no grupo de repasse e no WhatsApp. Pagamento por PIX ou TED, sem troca.</p></div>'}
-      <div class="acoes">{botao}<a class="btn btn-grupo" href="https://chat.whatsapp.com/CIY8oOXOER24iEDY2fz8aT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg>Entrar no grupo de repasse</a></div>
+      {"" if vendido else '<p class="valor-linha">Valor passado no grupo e no WhatsApp.</p>'}
+      <div class="acoes">{botao if vendido else f'<a class="btn btn-wa so-pc" href="{wa}" target="_blank" rel="noopener">{WA_SVG}Consultar valor no WhatsApp</a>'}<a class="btn btn-grupo" href="https://chat.whatsapp.com/CIY8oOXOER24iEDY2fz8aT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg>Entrar no grupo de repasse</a></div>
     </div>
   </section>
 
@@ -130,11 +128,11 @@ def pagina(slug, c):
     </div>
   </section>
 
-  <section class="band final">
+  {"" if not vendido else f'''  <section class="band final">
     <h2>{"Esse já foi repassado" if vendido else "Interessou?"}</h2>
     <p class="sub">{"Os próximos carros e os valores saem primeiro no grupo de repasse." if vendido else "Me chama no WhatsApp com o nome do carro. A negociação é direta comigo."}</p>
     <div class="acoes">{botao}<a class="btn btn-grupo" href="https://chat.whatsapp.com/CIY8oOXOER24iEDY2fz8aT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg>Entrar no grupo de repasse</a></div>
-  </section>
+  </section>'''}
 </main>
 <footer>
   <div class="wrap">

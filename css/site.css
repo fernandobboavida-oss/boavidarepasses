@@ -239,3 +239,4 @@ section[id]{scroll-margin-top:72px}
 .perdeu p{margin:0;flex:1 1 260px;color:var(--cinza)}
 .perdeu b{color:var(--navy)}
 @media (max-width:520px){.vendidos-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vendido b{font-size:14px;padding:0 10px}.vendido>span:last-child{font-size:12px;padding:0 10px}.perdeu .btn{width:100%}}
+.valor-linha{margin:14px 0 0;color:var(--cinza);font-size:15px}
