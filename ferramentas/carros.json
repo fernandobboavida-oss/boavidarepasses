@@ -91,5 +91,26 @@
   },
   "status": "disponivel",
   "videos": true
+ },
+ "livina-2014": {
+  "nome": "Nissan Livina 2014",
+  "versao": "X-Gear 1.8",
+  "ano": "2013/2014",
+  "km": 184588,
+  "cambio": "Automático",
+  "combustivel": "Flex",
+  "cor": "Prata",
+  "portas": 4,
+  "fotos": 9,
+  "selos": [
+   "Nunca teve GNV"
+  ],
+  "laudo": {
+   "empresa": "Super Visão",
+   "data": "23/12/2026",
+   "resultado": "Aprovado"
+  },
+  "status": "disponivel",
+  "videos": true
  }
 }
