@@ -67,5 +67,29 @@
   },
   "videos": true,
   "status": "disponivel"
+ },
+ "durango-2013": {
+  "nome": "Dodge Durango 2013",
+  "versao": "Crew 3.6 V6 4x4",
+  "ano": "2012/2013",
+  "km": 192249,
+  "cambio": "Automático",
+  "combustivel": "Gasolina",
+  "cor": "Preta",
+  "portas": 4,
+  "fotos": 12,
+  "selos": [
+   "7 lugares",
+   "Manual do proprietário",
+   "Sem passagem por leilão"
+  ],
+  "laudo": {
+   "empresa": "3ª Visão",
+   "data": "04/11/2026",
+   "resultado": "Aprovado com apontamento",
+   "obs": "Consta histórico de roubo/furto na pesquisa do laudo."
+  },
+  "status": "disponivel",
+  "videos": true
  }
 }
