@@ -50,7 +50,6 @@ def pagina(slug, c):
     if c.get("cor"): dados.append(("Cor", c["cor"]))
     if c.get("portas"): dados.append(("Portas", str(c["portas"])))
     dados_html = "".join(f"<li><small>{E(a)}</small><b>{E(b)}</b></li>" for a, b in dados)
-    opc = "".join(f'<div><h3>{E(g)}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in itens)}</ul></div>' for g, itens in c.get("opcionais", []))
     aviso = '<div class="vendido-aviso">Este carro já foi vendido. Veja os outros carros disponíveis.</div>' if vendido else ""
     botao = (f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{WA_SVG}Negociar no WhatsApp</a>'
              if not vendido else '<a class="btn btn-wa" href="../../#estoque">Ver carros disponíveis</a>')
@@ -120,7 +119,6 @@ def pagina(slug, c):
     </div>
   </section>'''}
 
-  {f'<section class="band" style="padding-top:0"><h2>Opcionais</h2><div class="opc">{opc}</div></section>' if opc else ""}
 
   <section class="band" style="padding-top:0">
     <h2>Condições do repasse</h2>

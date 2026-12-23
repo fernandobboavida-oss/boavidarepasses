@@ -118,9 +118,6 @@ footer a{color:#fff}
 .laudo-box h3{margin:0 0 6px;color:var(--navy);font-size:20px}
 .laudo-box p{margin:0 0 14px;color:var(--cinza)}
 .btn-laudo{background:var(--navy);color:#fff}
-.opc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.opc h3{margin:0 0 8px;color:var(--navy);font-size:16px}
-.opc ul{margin:0;padding-left:18px;color:var(--cinza);font-size:15px}
 .cond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .cond div{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:14px}
 .cond b{display:block;color:var(--navy);margin-bottom:2px}
@@ -128,12 +125,11 @@ footer a{color:#fff}
 .vendido-aviso{background:#fdecea;color:#8a1c12;border:1px solid #f5c2bc;border-radius:12px;padding:12px 16px;font-weight:700;margin-bottom:14px}
 @media (max-width:860px){
   .carro-topo{grid-template-columns:1fr;gap:20px}
-  .opc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cond{grid-template-columns:repeat(2,minmax(0,1fr))}
   .laudo-box{grid-template-columns:120px minmax(0,1fr)}
 }
 @media (max-width:520px){
-  .opc,.cond{grid-template-columns:1fr}
+  .cond{grid-template-columns:1fr}
   .laudo-box{grid-template-columns:1fr}
   .laudo-box img{max-width:200px}
 }

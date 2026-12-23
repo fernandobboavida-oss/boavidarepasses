@@ -19,68 +19,6 @@
    "data": "05/11/2026",
    "resultado": "Aprovado com apontamento"
   },
-  "opcionais": [
-   [
-    "Conforto",
-    [
-     "Ar-condicionado",
-     "Ar quente",
-     "Bancos de couro",
-     "Direção elétrica",
-     "Banco do motorista com ajuste de altura",
-     "Volante com regulagem de altura",
-     "Banco traseiro bipartido",
-     "Encosto de cabeça traseiro",
-     "Porta-copos"
-    ]
-   ],
-   [
-    "Vidros e travas",
-    [
-     "Vidros elétricos",
-     "Vidros elétricos traseiros",
-     "Retrovisores elétricos",
-     "Travas elétricas",
-     "Chave presencial",
-     "Porta-malas elétrico",
-     "Desembaçador traseiro",
-     "Limpador traseiro"
-    ]
-   ],
-   [
-    "Segurança",
-    [
-     "Airbag motorista",
-     "Airbag passageiro",
-     "Freios ABS",
-     "ISOFIX",
-     "Alarme",
-     "Sensor de estacionamento",
-     "Câmera de ré",
-     "Assistente de partida em rampa"
-    ]
-   ],
-   [
-    "Tecnologia",
-    [
-     "Multimídia",
-     "Entrada USB",
-     "Controle de som no volante",
-     "Computador de bordo",
-     "Piloto automático",
-     "Start-stop"
-    ]
-   ],
-   [
-    "Externo",
-    [
-     "Rodas de liga leve",
-     "Farol de neblina",
-     "Farol de milha",
-     "Para-choques na cor do veículo"
-    ]
-   ]
-  ],
   "status": "disponivel",
   "videos": true
  },
@@ -104,58 +42,6 @@
    "resultado": "Aprovado com apontamento",
    "obs": "O carro já teve uma batida na traseira, já reparada."
   },
-  "opcionais": [
-   [
-    "Conforto",
-    [
-     "Bancos de couro",
-     "Banco traseiro bipartido",
-     "Encosto de cabeça traseiro",
-     "Volante com regulagem de altura",
-     "Porta-copos",
-     "Insulfilm"
-    ]
-   ],
-   [
-    "Clima e vidros",
-    [
-     "Ar-condicionado digital",
-     "Desembaçador traseiro",
-     "Vidros elétricos",
-     "Vidros elétricos traseiros",
-     "Retrovisores elétricos",
-     "Travas elétricas"
-    ]
-   ],
-   [
-    "Segurança",
-    [
-     "Airbag motorista",
-     "Airbag passageiro",
-     "Freios ABS",
-     "Alarme"
-    ]
-   ],
-   [
-    "Tecnologia",
-    [
-     "Entrada USB",
-     "Controle de som no volante",
-     "Computador de bordo",
-     "Controle de velocidade"
-    ]
-   ],
-   [
-    "Mecânica e externo",
-    [
-     "Direção elétrica",
-     "Rodas de liga leve",
-     "Farol de neblina",
-     "Farol de milha",
-     "Para-choques na cor do veículo"
-    ]
-   ]
-  ],
   "videos": true
  },
  "cruze-2019": {
@@ -179,76 +65,6 @@
    "resultado": "Aprovado com apontamento",
    "obs": "O carro teve uma batida na traseira, já reparada: tampa e assoalho do porta-malas, painel traseiro e laterais traseiras, além de pintura refeita em boa parte da carroceria. Estrutura dianteira e central original."
   },
-  "opcionais": [
-   [
-    "Conforto",
-    [
-     "Ar-condicionado",
-     "Bancos de couro",
-     "Direção elétrica",
-     "Banco do motorista com ajuste de altura",
-     "Volante com regulagem de altura",
-     "Banco traseiro bipartido",
-     "Encosto de cabeça traseiro",
-     "Porta-copos"
-    ]
-   ],
-   [
-    "Vidros e travas",
-    [
-     "Vidros elétricos",
-     "Vidros elétricos traseiros",
-     "Retrovisores elétricos",
-     "Retrovisor fotocrômico",
-     "Travas elétricas",
-     "Chave presencial",
-     "Porta-malas elétrico",
-     "Desembaçador traseiro"
-    ]
-   ],
-   [
-    "Segurança",
-    [
-     "Airbag motorista",
-     "Airbag passageiro",
-     "Airbags laterais",
-     "Airbags de cortina",
-     "Freios ABS",
-     "Controle de estabilidade",
-     "Controle de tração",
-     "ISOFIX",
-     "Alarme",
-     "Sensor de estacionamento",
-     "Câmera de ré",
-     "Assistente de partida em rampa",
-     "Controle de descida (HDC)"
-    ]
-   ],
-   [
-    "Tecnologia",
-    [
-     "Multimídia MyLink",
-     "Apple CarPlay",
-     "Bluetooth",
-     "Entrada USB",
-     "Controle de som no volante",
-     "Computador de bordo",
-     "Piloto automático",
-     "Start-stop",
-     "Sensor de chuva",
-     "Acendimento automático dos faróis"
-    ]
-   ],
-   [
-    "Externo",
-    [
-     "Rodas de liga leve",
-     "Farol de neblina",
-     "Luz de condução diurna (DRL)",
-     "Para-choques na cor do veículo"
-    ]
-   ]
-  ],
   "videos": true,
   "status": "disponivel"
  }

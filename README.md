@@ -4,7 +4,7 @@ Site em boavidarepasses.com.br (GitHub Pages). Marca separada da House Car: nada
 
 ## Como adicionar um carro
 1. Criar `estoque/<slug>/` com `site1.jpg..siteN.jpg`, `laudo-cautelar.pdf` (placa, chassi, motor, QR e o **solicitante** borrados) e `laudo-capa.jpg` (1ª página, 480 px).
-2. Incluir o carro em `ferramentas/carros.json` (nome, versao, ano, km, cambio, combustivel, cor, portas, fotos, selos, laudo {empresa, data, resultado}, opcionais, status).
+2. Incluir o carro em `ferramentas/carros.json` (nome, versao, ano, km, cambio, combustivel, cor, portas, fotos, selos, laudo {empresa, data, resultado}, status). Sem lista de opcionais: a página é para revendedores e fica enxuta (decisão do Fernando, 23/12/2026).
 3. Rodar `python3 ferramentas/gerar.py` e publicar.
 
 Fotos: sem nenhum selo da loja (ex.: "PREÇO REAL"). Se a foto vier com selo, tirar antes de publicar. A placa fica coberta pela moldura da financeira.
