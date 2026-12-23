@@ -6,11 +6,26 @@ Lê ferramentas/carros.json. Cada carro precisa da pasta estoque/<slug>/ com sit
 laudo-cautelar.pdf (com placa, chassi, motor e o nome do solicitante borrados) e laudo-capa.jpg.
 status: "disponivel" (aparece no estoque) ou "vendido" (some do estoque; a página avisa que foi vendido).
 """
-import html, json, os, re, urllib.parse
+import hashlib, html, json, os, re, urllib.parse
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONE = "5521981360164"
 E = html.escape
+
+
+ARQS = r"site\d+\.jpg|externo-capa\.jpg|interno-capa\.jpg|laudo-capa\.jpg|externo\.mp4|interno\.mp4|laudo-cautelar\.pdf"
+
+
+def ver(pasta, nome):
+    """nome?v=<hash do arquivo>: quando o arquivo muda, o navegador baixa de novo."""
+    fp = os.path.join(pasta, nome)
+    if not os.path.exists(fp):
+        return nome
+    return nome + "?v=" + hashlib.md5(open(fp, "rb").read()).hexdigest()[:8]
+
+
+def versionar(pasta, doc):
+    return re.sub(r'(["\'])(' + ARQS + r')(["\'])', lambda m: m.group(1) + ver(pasta, m.group(2)) + m.group(3), doc)
 
 
 def km(n):
@@ -157,7 +172,7 @@ def main():
     vendidos = []
     for slug, c in dados.items():
         pasta = os.path.join(RAIZ, "estoque", slug)
-        open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(pagina(slug, c))
+        open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(versionar(pasta, pagina(slug, c)))
         if c.get("status") == "vendido":
             # carro repassado não mostra laudo nem vídeos: os arquivos saem do site
             for f in ("laudo-cautelar.pdf", "laudo-capa.jpg", "externo.mp4", "interno.mp4", "externo-capa.jpg", "interno-capa.jpg"):
@@ -167,11 +182,11 @@ def main():
                     print("  apagado (vendido):", slug, f)
         if c.get("status", "disponivel") == "disponivel":
             lista.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
-                          "km": km(c["km"]), "cambio": c["cambio"], "foto": "site1.jpg",
+                          "km": km(c["km"]), "cambio": c["cambio"], "foto": ver(pasta, "site1.jpg"),
                           "chips": c.get("selos", [])})
         elif c.get("status") == "vendido":
             vendidos.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
-                             "foto": "site1.jpg", "quando": c.get("vendido_em", "")})
+                             "foto": ver(pasta, "site1.jpg"), "quando": c.get("vendido_em", "")})
         print("ok", slug)
     p = os.path.join(RAIZ, "index.html")
     s = open(p, encoding="utf-8").read()
