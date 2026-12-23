@@ -157,5 +157,99 @@
    ]
   ],
   "videos": true
+ },
+ "cruze-2019": {
+  "nome": "Chevrolet Cruze 2019",
+  "versao": "LTZ 1.4 Turbo",
+  "ano": "2018/2019",
+  "km": 247715,
+  "cambio": "Automático",
+  "combustivel": "Flex",
+  "cor": "Prata",
+  "portas": 4,
+  "fotos": 13,
+  "selos": [
+   "Nunca teve GNV",
+   "Manual e chave reserva",
+   "Sem passagem por leilão"
+  ],
+  "laudo": {
+   "empresa": "3ª Visão",
+   "data": "10/12/2026",
+   "resultado": "Aprovado com apontamento",
+   "obs": "O carro teve uma batida na traseira, já reparada: tampa e assoalho do porta-malas, painel traseiro e laterais traseiras, além de pintura refeita em boa parte da carroceria. Estrutura dianteira e central original."
+  },
+  "opcionais": [
+   [
+    "Conforto",
+    [
+     "Ar-condicionado",
+     "Bancos de couro",
+     "Direção elétrica",
+     "Banco do motorista com ajuste de altura",
+     "Volante com regulagem de altura",
+     "Banco traseiro bipartido",
+     "Encosto de cabeça traseiro",
+     "Porta-copos"
+    ]
+   ],
+   [
+    "Vidros e travas",
+    [
+     "Vidros elétricos",
+     "Vidros elétricos traseiros",
+     "Retrovisores elétricos",
+     "Retrovisor fotocrômico",
+     "Travas elétricas",
+     "Chave presencial",
+     "Porta-malas elétrico",
+     "Desembaçador traseiro"
+    ]
+   ],
+   [
+    "Segurança",
+    [
+     "Airbag motorista",
+     "Airbag passageiro",
+     "Airbags laterais",
+     "Airbags de cortina",
+     "Freios ABS",
+     "Controle de estabilidade",
+     "Controle de tração",
+     "ISOFIX",
+     "Alarme",
+     "Sensor de estacionamento",
+     "Câmera de ré",
+     "Assistente de partida em rampa",
+     "Controle de descida (HDC)"
+    ]
+   ],
+   [
+    "Tecnologia",
+    [
+     "Multimídia MyLink",
+     "Apple CarPlay",
+     "Bluetooth",
+     "Entrada USB",
+     "Controle de som no volante",
+     "Computador de bordo",
+     "Piloto automático",
+     "Start-stop",
+     "Sensor de chuva",
+     "Acendimento automático dos faróis"
+    ]
+   ],
+   [
+    "Externo",
+    [
+     "Rodas de liga leve",
+     "Farol de neblina",
+     "Luz de condução diurna (DRL)",
+     "Para-choques na cor do veículo"
+    ]
+   ]
+  ],
+  "videos": true,
+  "status": "disponivel"
  }
 }
