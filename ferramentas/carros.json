@@ -169,5 +169,19 @@
   "laudo": {},
   "status": "vendido",
   "vendido_em": "23/11/2026"
+ },
+ "cerato-2018": {
+  "nome": "Kia Cerato 2018",
+  "versao": "1.6 SX",
+  "ano": "2017/2018",
+  "km": null,
+  "cambio": "Automático",
+  "combustivel": "Flex",
+  "cor": "Cinza",
+  "portas": 4,
+  "fotos": 3,
+  "laudo": {},
+  "status": "vendido",
+  "vendido_em": "28/08/2026"
  }
 }
