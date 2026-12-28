@@ -214,8 +214,9 @@ def main():
     s = open(p, encoding="utf-8").read()
     s, k = re.subn(r"const CARROS = \[.*?\];", "const CARROS = " + json.dumps(lista, ensure_ascii=False) + ";", s, flags=re.S)
     assert k == 1
+    # a data da venda só ordena a lista; nunca vai para o site (regra do Fernando)
     vendidos.sort(key=lambda v: "-".join(reversed(v["quando"].split("/"))) if v["quando"] else "9999", reverse=True)
-    s, k = re.subn(r"const VENDIDOS = \[.*?\];", "const VENDIDOS = " + json.dumps(vendidos[:6], ensure_ascii=False) + ";", s, flags=re.S)
+    s, k = re.subn(r"const VENDIDOS = \[.*?\];", "const VENDIDOS = " + json.dumps([{k: x for k, x in v.items() if k != "quando"} for v in vendidos[:6]], ensure_ascii=False) + ";", s, flags=re.S)
     assert k == 1
     open(p, "w", encoding="utf-8").write(s)
     print("estoque:", len(lista), "carro(s) · vendidos:", len(vendidos))
