@@ -174,7 +174,14 @@ def main():
     vendidos = []
     for slug, c in dados.items():
         pasta = os.path.join(RAIZ, "estoque", slug)
-        open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(versionar(pasta, pagina(slug, c)))
+        doc = versionar(pasta, pagina(slug, c))
+        if c.get("status") == "vendido":
+            # regra do Fernando: carro repassado nunca mostra km nem cautelar
+            texto = re.sub(r"<[^>]+>", " ", doc).lower()
+            proibido = [p for p in ("cautelar", "laudo", " km", km(c["km"])) if p in texto or p in doc.lower()]
+            if proibido:
+                raise SystemExit(f"ERRO: {slug} está repassado e a página ainda mostra {proibido}")
+        open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(doc)
         if c.get("status") == "vendido":
             # carro repassado não mostra laudo nem vídeos: os arquivos saem do site
             for f in ("laudo-cautelar.pdf", "laudo-capa.jpg", "externo.mp4", "interno.mp4", "externo-capa.jpg", "interno-capa.jpg"):
