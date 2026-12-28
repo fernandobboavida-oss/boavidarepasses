@@ -45,7 +45,9 @@ def pagina(slug, c):
     fotos = "".join(f'<img src="site{i}.jpg" alt="{E(nome)}, foto {i}" loading="{"eager" if i == 1 else "lazy"}">' for i in range(1, c["fotos"] + 1))
     minis = "".join(f'<button type="button" data-i="{i-1}" aria-label="Foto {i}"><img src="site{i}.jpg" alt="" loading="lazy"></button>' for i in range(1, c["fotos"] + 1))
     lau = c["laudo"]
-    selos = ("" if vendido else f'<span class="selo ok">Laudo cautelar: {E(lau["resultado"].lower())}</span>') + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
+    consulta = lau.get("tipo") == "consulta"   # sem cautelar ainda: mostra a consulta de leilão/histórico
+    selo_laudo = "Laudo cautelar em breve" if consulta else f'Laudo cautelar: {lau["resultado"].lower()}'
+    selos = ("" if vendido else f'<span class="selo ok">{E(selo_laudo)}</span>') + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
     dados = [("Ano", c["ano"])] + ([] if vendido else [("Km", km(c["km"]))]) + [("Câmbio", c["cambio"]), ("Combustível", c["combustivel"])]
     dados_html = "".join(f"<li><small>{E(a)}</small><b>{E(b)}</b></li>" for a, b in dados)
     aviso = '<div class="vendido-aviso">Este carro já foi vendido. Veja os outros carros disponíveis.</div>' if vendido else ""
@@ -64,7 +66,7 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=20">
+<link rel="stylesheet" href="../../css/site.css?v=21">
 </head>
 <body data-pagina="carro" data-carro="{html.escape(c['nome'])}">
 <header class="topo">
@@ -105,14 +107,18 @@ def pagina(slug, c):
       <figure><video controls playsinline preload="none" poster="interno-capa.jpg" data-video="interno"><source src="interno.mp4" type="video/mp4"></video><figcaption>Por dentro</figcaption></figure>
     </div>
   </section>'''}
+  {"" if (vendido or not c.get("observacoes")) else f'''<section class="band" style="padding-top:0">
+    <h2>Observações</h2>
+    <ul class="obs-lista">{"".join(f"<li>{E(x)}</li>" for x in c["observacoes"])}</ul>
+  </section>'''}
   {"" if vendido else f'''  <section class="band" style="padding-top:0">
-    <h2>Laudo cautelar</h2>
+    <h2>{"Consulta de leilão e histórico" if consulta else "Laudo cautelar"}</h2>
     <div class="laudo-box">
-      <a href="laudo-cautelar.pdf" target="_blank" rel="noopener"><img src="laudo-capa.jpg" alt="Primeira página do laudo cautelar" loading="lazy"></a>
+      <a href="laudo-cautelar.pdf" target="_blank" rel="noopener"><img src="laudo-capa.jpg" alt="Primeira página do {"documento" if consulta else "laudo cautelar"}" loading="lazy"></a>
       <div>
         <h3>{E(lau["resultado"])}</h3>
-        <p>Vistoria cautelar feita pela {E(lau["empresa"])} em {E(lau["data"])}.{(" " + E(lau["obs"])) if lau.get("obs") else ""} Todos os itens analisados, com fotos, estão no laudo. Placa, chassi e dados de identificação aparecem borrados.</p>
-        <a class="btn btn-laudo" href="laudo-cautelar.pdf" target="_blank" rel="noopener">Abrir o laudo completo</a>
+        <p>{(f'Consulta {E(lau["empresa"])} feita em {E(lau["data"])}.' if consulta else f'Vistoria cautelar feita pela {E(lau["empresa"])} em {E(lau["data"])}.')}{(" " + E(lau["obs"])) if lau.get("obs") else ""} {"O laudo cautelar sai em breve e entra aqui. Placa, chassi e dados do proprietário aparecem borrados." if consulta else "Todos os itens analisados, com fotos, estão no laudo. Placa, chassi e dados de identificação aparecem borrados."}</p>
+        <a class="btn btn-laudo" href="laudo-cautelar.pdf" target="_blank" rel="noopener">{"Abrir a consulta completa" if consulta else "Abrir o laudo completo"}</a>
       </div>
     </div>
   </section>'''}
