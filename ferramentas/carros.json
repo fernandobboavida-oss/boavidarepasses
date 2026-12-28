@@ -140,5 +140,19 @@
   "status": "disponivel",
   "videos": true,
   "foto_km": 8
+ },
+ "golf-2009": {
+  "nome": "VW Golf 2009",
+  "versao": "1.6 Tech",
+  "ano": "2009",
+  "km": null,
+  "cambio": "Manual",
+  "combustivel": "Flex",
+  "cor": "Preta",
+  "portas": 4,
+  "fotos": 5,
+  "laudo": {},
+  "status": "vendido",
+  "vendido_em": "23/10/2026"
  }
 }

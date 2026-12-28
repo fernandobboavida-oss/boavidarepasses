@@ -46,7 +46,7 @@ def pagina(slug, c):
     minis = "".join(f'<button type="button" data-i="{i-1}" aria-label="Foto {i}"><img src="site{i}.jpg" alt="" loading="lazy"></button>' for i in range(1, c["fotos"] + 1))
     lau = c["laudo"]
     consulta = lau.get("tipo") == "consulta"   # sem cautelar ainda: mostra a consulta de leilão/histórico
-    selo_laudo = "Laudo cautelar em breve" if consulta else f'Laudo cautelar: {lau["resultado"].lower()}'
+    selo_laudo = "" if vendido else ("Laudo cautelar em breve" if consulta else f'Laudo cautelar: {lau["resultado"].lower()}')
     selos = ("" if vendido else f'<span class="selo ok">{E(selo_laudo)}</span>') + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
     dados = [("Ano", c["ano"])] + ([] if vendido else [("Km", km(c["km"]))]) + [("Câmbio", c["cambio"]), ("Combustível", c["combustivel"])]
     dados_html = "".join(f"<li><small>{E(a)}</small><b>{E(b)}</b></li>" for a, b in dados)
@@ -188,7 +188,7 @@ def main():
         if c.get("status") == "vendido":
             # regra do Fernando: carro repassado nunca mostra km nem cautelar
             texto = re.sub(r"<[^>]+>", " ", doc).lower()
-            proibido = [p for p in ("cautelar", "laudo", " km", km(c["km"])) if p in texto or p in doc.lower()]
+            proibido = [p for p in ("cautelar", "laudo", " km") + ((km(c["km"]),) if c.get("km") else ()) if p in texto or p in doc.lower()]
             if proibido:
                 raise SystemExit(f"ERRO: {slug} está repassado e a página ainda mostra {proibido}")
         open(os.path.join(pasta, "index.html"), "w", encoding="utf-8").write(doc)
@@ -214,7 +214,7 @@ def main():
     s = open(p, encoding="utf-8").read()
     s, k = re.subn(r"const CARROS = \[.*?\];", "const CARROS = " + json.dumps(lista, ensure_ascii=False) + ";", s, flags=re.S)
     assert k == 1
-    vendidos.sort(key=lambda v: "-".join(reversed(v["quando"].split("/"))) if v["quando"] else "", reverse=True)
+    vendidos.sort(key=lambda v: "-".join(reversed(v["quando"].split("/"))) if v["quando"] else "9999", reverse=True)
     s, k = re.subn(r"const VENDIDOS = \[.*?\];", "const VENDIDOS = " + json.dumps(vendidos[:6], ensure_ascii=False) + ";", s, flags=re.S)
     assert k == 1
     open(p, "w", encoding="utf-8").write(s)
