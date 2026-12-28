@@ -101,7 +101,7 @@
   "combustivel": "Flex",
   "cor": "Prata",
   "portas": 4,
-  "fotos": 9,
+  "fotos": 8,
   "selos": [
    "Nunca teve GNV"
   ],
@@ -138,6 +138,7 @@
    "obs": "Sem histórico de roubo ou furto, sem indício de sinistro e sem gravame."
   },
   "status": "disponivel",
-  "videos": true
+  "videos": true,
+  "foto_km": 8
  }
 }

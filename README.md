@@ -15,3 +15,5 @@ Página do carro: sem preço (o valor vai no grupo/WhatsApp), `noindex`, botão 
 
 ## Carro vendido
 Trocar `status` para `"vendido"` (e, se souber, `"vendido_em": "dd/mm/aaaa"`) e gerar de novo: o carro sai do estoque, a página avisa que foi vendido sem mostrar o km, o laudo cautelar nem os vídeos (o gerador apaga os arquivos do laudo e dos vídeos da pasta do carro), e ele entra em "Últimos repasses" na página inicial (os 6 mais recentes). Conferência diária pelo site da loja (houseiguacucar.com.br/Veiculos): carro do repasse que sumiu de lá é marcado como vendido.
+
+- `foto_km`: número da foto que mostra o painel com o km. Quando o carro vira repassado, o gerador apaga essa foto e renumera as outras (carro repassado nunca mostra km nem cautelar).

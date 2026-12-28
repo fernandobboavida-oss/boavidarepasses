@@ -172,8 +172,18 @@ def main():
     dados = json.load(open(os.path.join(RAIZ, "ferramentas", "carros.json"), encoding="utf-8"))
     lista = []
     vendidos = []
+    mudou_json = False
     for slug, c in dados.items():
         pasta = os.path.join(RAIZ, "estoque", slug)
+        if c.get("status") == "vendido":
+            # carro repassado não mostra a foto do painel com o km: sai do site e as fotos seguintes sobem uma posição
+            n = c.pop("foto_km", None)
+            if n and os.path.exists(os.path.join(pasta, f"site{n}.jpg")):
+                os.remove(os.path.join(pasta, f"site{n}.jpg"))
+                for i in range(n + 1, c["fotos"] + 1):
+                    os.rename(os.path.join(pasta, f"site{i}.jpg"), os.path.join(pasta, f"site{i-1}.jpg"))
+                c["fotos"] -= 1
+                mudou_json = True
         doc = versionar(pasta, pagina(slug, c))
         if c.get("status") == "vendido":
             # regra do Fernando: carro repassado nunca mostra km nem cautelar
@@ -197,6 +207,9 @@ def main():
             vendidos.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
                              "foto": ver(pasta, "site1.jpg"), "quando": c.get("vendido_em", "")})
         print("ok", slug)
+    if mudou_json:
+        cj = os.path.join(RAIZ, "ferramentas", "carros.json")
+        open(cj, "w", encoding="utf-8").write(json.dumps(dados, ensure_ascii=False, indent=1) + "\n")
     p = os.path.join(RAIZ, "index.html")
     s = open(p, encoding="utf-8").read()
     s, k = re.subn(r"const CARROS = \[.*?\];", "const CARROS = " + json.dumps(lista, ensure_ascii=False) + ";", s, flags=re.S)
