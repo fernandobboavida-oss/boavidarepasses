@@ -110,7 +110,7 @@
    "data": "23/12/2026",
    "resultado": "Aprovado"
   },
-  "status": "disponivel",
+  "status": "vendido",
   "videos": true
  },
  "saveiro-2017": {
@@ -128,7 +128,7 @@
    "Sem GNV"
   ],
   "observacoes": [
-   "Vou trocar 3 pneus e pintar 2 peças."
+   "Precisa trocar 3 pneus e pintar 2 peças."
   ],
   "laudo": {
    "tipo": "consulta",
