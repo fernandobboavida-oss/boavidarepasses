@@ -31,7 +31,7 @@
   "combustivel": "Flex e GNV",
   "cor": "Preto fosco",
   "portas": 4,
-  "fotos": 10,
+  "fotos": 13,
   "selos": [
    "GNV no documento",
    "Sem passagem por leilão"
@@ -42,7 +42,12 @@
    "resultado": "Aprovado com apontamento",
    "obs": "O carro já teve uma batida na traseira, já reparada."
   },
-  "videos": true
+  "videos": true,
+  "foto_km": [
+   10,
+   11,
+   12
+  ]
  },
  "cruze-2019": {
   "nome": "Chevrolet Cruze 2019",

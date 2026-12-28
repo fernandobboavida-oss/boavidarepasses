@@ -176,14 +176,16 @@ def main():
     for slug, c in dados.items():
         pasta = os.path.join(RAIZ, "estoque", slug)
         if c.get("status") == "vendido":
-            # carro repassado não mostra a foto do painel com o km: sai do site e as fotos seguintes sobem uma posição
-            n = c.pop("foto_km", None)
-            if n and os.path.exists(os.path.join(pasta, f"site{n}.jpg")):
-                os.remove(os.path.join(pasta, f"site{n}.jpg"))
-                for i in range(n + 1, c["fotos"] + 1):
-                    os.rename(os.path.join(pasta, f"site{i}.jpg"), os.path.join(pasta, f"site{i-1}.jpg"))
-                c["fotos"] -= 1
-                mudou_json = True
+            # carro repassado não mostra as fotos com o km (foto_km: número ou lista): sai do site e as fotos seguintes sobem uma posição
+            ns = c.pop("foto_km", None)
+            ns = [ns] if isinstance(ns, int) else (ns or [])
+            for n in sorted(ns, reverse=True):
+                if os.path.exists(os.path.join(pasta, f"site{n}.jpg")):
+                    os.remove(os.path.join(pasta, f"site{n}.jpg"))
+                    for i in range(n + 1, c["fotos"] + 1):
+                        os.rename(os.path.join(pasta, f"site{i}.jpg"), os.path.join(pasta, f"site{i-1}.jpg"))
+                    c["fotos"] -= 1
+                    mudou_json = True
         doc = versionar(pasta, pagina(slug, c))
         if c.get("status") == "vendido":
             # regra do Fernando: carro repassado nunca mostra km nem cautelar
