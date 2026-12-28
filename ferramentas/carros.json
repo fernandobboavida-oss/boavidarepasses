@@ -82,7 +82,7 @@
   "combustivel": "Gasolina",
   "cor": "Preta",
   "portas": 4,
-  "fotos": 12,
+  "fotos": 8,
   "selos": [
    "7 lugares",
    "Manual do proprietário",
@@ -95,7 +95,10 @@
    "obs": "Consta histórico de roubo/furto na pesquisa do laudo."
   },
   "status": "disponivel",
-  "videos": true
+  "videos": true,
+  "foto_km": [
+   5
+  ]
  },
  "livina-2014": {
   "nome": "Nissan Livina 2014",
