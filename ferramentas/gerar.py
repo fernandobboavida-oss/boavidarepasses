@@ -175,6 +175,13 @@ def main():
     mudou_json = False
     for slug, c in dados.items():
         pasta = os.path.join(RAIZ, "estoque", slug)
+        if c.get("manual"):
+            # página feita à mão (ex.: cota de lancha): não é gerada aqui, só entra na lista da página inicial
+            if c.get("status", "disponivel") == "disponivel":
+                lista.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "foto": ver(pasta, c.get("foto", "site1.jpg")),
+                              "linha": c["linha"], "mini": c.get("mini", ""), "btn": c.get("btn", ""), "wabtn": c.get("wabtn", ""), "chips": c.get("selos", [])})
+            print("ok (manual)", slug)
+            continue
         if c.get("status") == "vendido":
             # carro repassado não mostra as fotos com o km (foto_km: número ou lista): sai do site e as fotos seguintes sobem uma posição
             ns = c.pop("foto_km", None)

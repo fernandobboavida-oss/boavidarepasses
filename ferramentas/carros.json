@@ -191,5 +191,20 @@
   "laudo": {},
   "status": "vendido",
   "vendido_em": "28/08/2026"
+ },
+ "lancha-cimitarra-270": {
+  "manual": true,
+  "nome": "Cota da lancha Cimitarra 270",
+  "versao": "Cabinada · 27 pés · motor diesel",
+  "foto": "card.jpg",
+  "linha": "R$ 48.000 · grupo de 7 cotistas · marinheiro incluso",
+  "mini": "Itacuruçá/RJ · aceito veículo na negociação",
+  "btn": "Ver fotos e vídeo",
+  "wabtn": "Negociar no WhatsApp",
+  "selos": [
+   "Motor refeito em 2026",
+   "Só 7 cotistas"
+  ],
+  "status": "disponivel"
  }
 }
