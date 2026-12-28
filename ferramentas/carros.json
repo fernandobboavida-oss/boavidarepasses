@@ -155,5 +155,19 @@
   "laudo": {},
   "status": "vendido",
   "vendido_em": "23/10/2026"
+ },
+ "voyage-2021": {
+  "nome": "VW Voyage 2021",
+  "versao": "1.6 MSI",
+  "ano": "2021",
+  "km": null,
+  "cambio": "Manual",
+  "combustivel": "Flex",
+  "cor": "Prata",
+  "portas": 4,
+  "fotos": 6,
+  "laudo": {},
+  "status": "vendido",
+  "vendido_em": "23/11/2026"
  }
 }
