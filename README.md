@@ -19,3 +19,4 @@ Trocar `status` para `"vendido"` (e, se souber, `"vendido_em": "dd/mm/aaaa"`) e 
 - `foto_km`: número da foto que mostra o painel com o km. Quando o carro vira repassado, o gerador apaga essa foto e renumera as outras (carro repassado nunca mostra km nem cautelar).
 - `vendido_em` só ordena "Últimos repasses"; a data nunca aparece no site.
 - `estoque/lancha-cimitarra-270/` é página feita à mão (cota de lancha, com preço). No carros.json fica com `"manual": true`: o gerador não refaz a página, só põe o card na página inicial (campos linha, mini, btn, wabtn).
+- Página inicial: status (campo `negociacao: true` mostra "Em negociação"), "Chegou hoje/esta semana" pelo campo `entrada` (AAAA-MM-DD) e "X% abaixo da FIPE" pelo campo `abaixo_fipe` (calculado à mão com o preço da planilha; o preço nunca vai para o site). O total de repassados ("82 carros…") está escrito no index.html.

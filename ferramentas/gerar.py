@@ -48,6 +48,10 @@ def pagina(slug, c):
     consulta = lau.get("tipo") == "consulta"   # sem cautelar ainda: mostra a consulta de leilão/histórico
     selo_laudo = "" if vendido else ("Laudo cautelar em breve" if consulta else f'Laudo cautelar: {lau["resultado"].lower()}')
     selos = ("" if vendido else f'<span class="selo ok">{E(selo_laudo)}</span>') + "".join(f'<span class="selo">{E(s)}</span>' for s in c.get("selos", []))
+    if not vendido and c.get("abaixo_fipe"):
+        selos = f'<span class="selo fipe">{int(c["abaixo_fipe"])}% abaixo da FIPE</span>' + selos
+    if not vendido and c.get("negociacao"):
+        selos = '<span class="selo neg">Em negociação</span>' + selos
     dados = [("Ano", c["ano"])] + ([] if vendido else [("Km", km(c["km"]))]) + [("Câmbio", c["cambio"]), ("Combustível", c["combustivel"])]
     dados_html = "".join(f"<li><small>{E(a)}</small><b>{E(b)}</b></li>" for a, b in dados)
     aviso = '<div class="vendido-aviso">Este carro já foi vendido. Veja os outros carros disponíveis.</div>' if vendido else ""
@@ -66,7 +70,7 @@ def pagina(slug, c):
 <meta property="og:image" content="https://boavidarepasses.com.br/estoque/{slug}/site1.jpg">
 <link rel="icon" href="../../img/icone.png">
 <meta name="theme-color" content="#112345">
-<link rel="stylesheet" href="../../css/site.css?v=21">
+<link rel="stylesheet" href="../../css/site.css?v=22">
 </head>
 <body data-pagina="carro" data-carro="{html.escape(c['nome'])}">
 <header class="topo">
@@ -179,7 +183,8 @@ def main():
             # página feita à mão (ex.: cota de lancha): não é gerada aqui, só entra na lista da página inicial
             if c.get("status", "disponivel") == "disponivel":
                 lista.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "foto": ver(pasta, c.get("foto", "site1.jpg")),
-                              "linha": c["linha"], "mini": c.get("mini", ""), "btn": c.get("btn", ""), "wabtn": c.get("wabtn", ""), "chips": c.get("selos", [])})
+                              "linha": c["linha"], "mini": c.get("mini", ""), "btn": c.get("btn", ""), "wabtn": c.get("wabtn", ""), "chips": c.get("selos", []),
+                              "neg": bool(c.get("negociacao")), "entrada": c.get("entrada"), "fipe_pct": c.get("abaixo_fipe")})
             print("ok (manual)", slug)
             continue
         if c.get("status") == "vendido":
@@ -211,7 +216,10 @@ def main():
         if c.get("status", "disponivel") == "disponivel":
             lista.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
                           "km": km(c["km"]), "cambio": c["cambio"], "foto": ver(pasta, "site1.jpg"),
-                          "chips": c.get("selos", [])})
+                          "chips": c.get("selos", []),
+                          # status (Disponível / Em negociação), "Chegou hoje" e % abaixo da FIPE; o preço nunca vai para o site
+                          "neg": bool(c.get("negociacao")), "entrada": c.get("entrada"), "fipe_pct": c.get("abaixo_fipe"),
+                          "mini": "Laudo cautelar em breve · Nova Iguaçu/RJ" if (c.get("laudo") or {}).get("tipo") == "consulta" else ""})
         elif c.get("status") == "vendido":
             vendidos.append({"pasta": f"estoque/{slug}", "nome": c["nome"], "versao": c["versao"], "ano": c["ano"],
                              "foto": ver(pasta, "site1.jpg"), "quando": c.get("vendido_em", "")})
