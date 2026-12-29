@@ -133,7 +133,7 @@
   "nome": "VW Saveiro 2017",
   "versao": "Cross 1.6 cabine dupla",
   "ano": "2016/2017",
-  "km": 164712,
+  "km": 164829,
   "cambio": "Manual",
   "combustivel": "Flex",
   "cor": "Prata",
@@ -148,11 +148,9 @@
    "Precisa trocar 3 pneus e pintar 2 peças."
   ],
   "laudo": {
-   "tipo": "consulta",
-   "empresa": "Inform Car Gold",
-   "data": "28/12/2026",
-   "resultado": "Nada consta em leilão",
-   "obs": "Sem histórico de roubo ou furto, sem indício de sinistro e sem gravame."
+   "empresa": "Super Visão",
+   "data": "29/12/2026",
+   "resultado": "Aprovado"
   },
   "status": "disponivel",
   "videos": true,
