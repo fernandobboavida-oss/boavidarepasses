@@ -157,7 +157,8 @@
   "status": "disponivel",
   "videos": true,
   "foto_km": 8,
-  "entrada": "2026-12-28"
+  "entrada": "2026-12-28",
+  "abaixo_fipe": 14
  },
  "golf-2009": {
   "nome": "VW Golf 2009",
